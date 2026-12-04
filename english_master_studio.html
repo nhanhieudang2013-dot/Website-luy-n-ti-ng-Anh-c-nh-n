@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Master Studio · Đỗ Ngọc Nhân Hiếu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7ff;
+  --surface:#ffffff;
+  --ink:#0b132b;
+  --muted:#5b6782;
+  --primary:#4338ca;
+  --primary-2:#6366f1;
+  --cyan:#0284c7;
+  --emerald:#059669;
+  --rose:#e11d48;
+  --amber:#d97706;
+  --line:#e2e8f0;
+  --shadow:0 20px 50px rgba(15,23,42,0.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(99,102,241,0.16), transparent 38%),
+    radial-gradient(circle at 100% 6%, rgba(14,165,233,0.16), transparent 36%),
+    radial-gradient(circle at 50% 100%, rgba(16,185,129,0.12), transparent 42%),
+    #f8fafc;
+  min-height:100vh;
+  line-height:1.62;
+}
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(226,232,240,0.9);
+  padding:14px max(4%,calc((100% - 1280px)/2));
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{
+  width:46px;height:46px;border-radius:15px;
+  background:linear-gradient(135deg,#312e81,#4f46e5,#0ea5e9);
+  color:#fff;font-weight:800;font-size:21px;
+  display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(79,70,229,0.32);
+}
+.brand-name{font-weight:800;font-size:20px;letter-spacing:-0.5px}
+.brand-name span{
+  background:linear-gradient(135deg,#4338ca,#0284c7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.author-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:2px;padding:3px 12px;border-radius:999px;
+  background:linear-gradient(135deg,#eef2ff,#e0f2fe);
+  border:1px solid #c7d2fe;
+  color:#1e1b4b;font-size:12.5px;font-weight:800;
+}
+.difficulty-corner{
+  background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#312e81);
+  color:#fff;padding:11px 20px;border-radius:16px;
+  border:1px solid rgba(255,255,255,0.16);
+  box-shadow:0 12px 28px rgba(30,27,75,0.28);
+  display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:13.5px;letter-spacing:0.3px;
+}
+.pulse-dot{
+  width:10px;height:10px;border-radius:50%;background:#10b981;
+  box-shadow:0 0 0 4px rgba(16,185,129,0.28);
+}
+.nav-shell{max-width:1280px;margin:20px auto 0;padding:0 18px}
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.92);
+  padding:8px;border-radius:20px;
+  border:1px solid var(--line);
+  box-shadow:0 12px 32px rgba(15,23,42,0.05);
+}
+.tab-btn{
+  flex:1;min-width:165px;border:0;background:transparent;
+  padding:13px 16px;border-radius:14px;
+  font-family:inherit;font-weight:700;font-size:13.8px;color:var(--muted);
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.tab-btn:hover{background:#f1f5f9;color:var(--ink)}
+.tab-btn.active{
+  background:linear-gradient(135deg,#4338ca,#0284c7);
+  color:#fff;box-shadow:0 8px 20px rgba(67,56,202,0.28);
+}
+main{max-width:1280px;margin:20px auto 56px;padding:0 18px}
+.view{display:none;animation:slideIn .26s ease}
+.view.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.hero{
+  background:linear-gradient(125deg,#1e1b4b 0%,#3730a3 48%,#0369a1 100%);
+  color:#fff;border-radius:26px;padding:28px 34px;margin-bottom:22px;
+  display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;
+  box-shadow:0 24px 50px rgba(49,46,129,0.24);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;
+  border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,0.28),transparent 70%);
+  pointer-events:none;
+}
+.hero-kicker{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#7dd3fc}
+.hero h1{font-size:clamp(22px,3.2vw,32px);font-weight:800;margin:6px 0;letter-spacing:-0.4px}
+.hero p{color:#e0e7ff;font-size:14.5px;max-width:690px}
+.profile-card{
+  background:rgba(255,255,255,0.14);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.26);
+  padding:16px 22px;border-radius:20px;min-width:265px;z-index:1;
+}
+.profile-card small{display:block;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#bae6fd}
+.profile-card strong{display:block;font-size:19px;margin-top:3px}
+.profile-card span{display:block;font-size:12.5px;color:#e0e7ff;margin-top:4px}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:26px;
+  padding:clamp(20px,3.5vw,36px);box-shadow:var(--shadow);
+}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:18px}
+.stat-box{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.stat-box small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.stat-box strong{font-size:19px;color:var(--ink)}
+.progress-bar{height:11px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:24px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#4338ca,#0284c7,#10b981);transition:width .35s ease}
+.q-pill{
+  display:inline-block;background:#eef2ff;color:var(--primary);
+  font-weight:800;font-size:12px;padding:5px 13px;border-radius:999px;margin-bottom:12px;letter-spacing:0.4px;
+}
+.q-title{font-size:clamp(18px,2.4vw,23px);font-weight:700;margin-bottom:20px;color:#0f172a}
+.options-grid{display:grid;gap:12px}
+.opt-btn{
+  border:2px solid var(--line);background:#fff;border-radius:16px;
+  padding:15px 18px;text-align:left;font-family:inherit;font-size:15.5px;font-weight:600;
+  color:var(--ink);cursor:pointer;transition:all .16s;display:flex;align-items:center;gap:13px;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--primary-2);background:#f5f3ff;transform:translateX(4px)}
+.opt-btn.correct{border-color:var(--emerald);background:#ecfdf5;color:#065f46}
+.opt-btn.wrong{border-color:var(--rose);background:#fff1f2;color:#9f1239}
+.opt-key{
+  width:32px;height:32px;border-radius:10px;background:#f1f5f9;
+  display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;
+}
+.explain-panel{margin-top:18px;padding:17px 20px;border-radius:18px;font-size:14.5px;display:none}
+.explain-panel.show{display:block}
+.explain-panel.good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.explain-panel.bad{background:#fff1f2;border:1px solid #fecdd3;color:#9f1239}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:13px 22px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,#4338ca,#0284c7);color:#fff;box-shadow:0 8px 22px rgba(67,56,202,0.26)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-soft{background:#f1f5f9;color:#334155}
+.btn-soft:hover{background:#e2e8f0}
+.summary-screen{text-align:center;display:none}
+.summary-screen.show{display:block}
+.score-hero{
+  font-size:58px;font-weight:800;
+  background:linear-gradient(135deg,#4338ca,#0284c7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0;
+}
+.review-stack{text-align:left;margin-top:24px;display:grid;gap:12px}
+.rev-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#f8fafc}
+.rev-card.ok{border-left:5px solid var(--emerald)}
+.rev-card.no{border-left:5px solid var(--rose)}
+.sec-head{font-size:21px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sec-desc{color:var(--muted);font-size:14px;margin-bottom:18px}
+.table-box{overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:#fff;margin-bottom:30px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:800px}
+th{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;text-align:left;padding:14px 16px;font-weight:700}
+td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+tr:hover td{background:#eef2ff}
+.formula-tag{
+  display:inline-block;background:#eef2ff;color:#312e81;
+  font-family:'JetBrains Mono',monospace;font-weight:700;padding:3px 8px;border-radius:7px;font-size:12.2px;margin:2px 0;
+}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.g-item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(15,23,42,0.03)}
+.g-item h3{font-size:16.5px;color:#312e81;margin-bottom:8px}
+.g-item p{font-size:13.8px;color:#334155}
+.filter-bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.input-ctrl,.select-ctrl{
+  padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);
+  font-family:inherit;font-size:14px;background:#fff;outline:none;
+}
+.input-ctrl{flex:1;min-width:230px}
+.input-ctrl:focus,.select-ctrl:focus{border-color:var(--primary-2)}
+.audio-btn{border:0;background:#e0e7ff;color:#312e81;border-radius:9px;padding:6px 11px;font-weight:700;cursor:pointer;font-size:12px}
+.audio-btn:hover{background:#c7d2fe}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-top:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">✦</div>
+    <div>
+      <div class="brand-name"><span>English</span> Master Studio</div>
+      <div class="author-chip">👤 Người làm: Đỗ Ngọc Nhân Hiếu</div>
+    </div>
+  </div>
+  <div class="difficulty-corner">
+    <span class="pulse-dot"></span>
+    <span id="cornerLevelText">ĐỘ KHÓ: LEVEL 1 · Beginner</span>
+  </div>
+</header>
+
+<div class="nav-shell">
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-quiz">🎯 Quiz Tăng Cấp (10/10)</button>
+    <button class="tab-btn" data-tab="tab-tenses">📊 12 Thì & Dấu Hiệu (2 Bảng)</button>
+    <button class="tab-btn" data-tab="tab-grammar8">📘 Ngữ Pháp Lớp 8</button>
+    <button class="tab-btn" data-tab="tab-vocab">📚 Từ Vựng 12 Unit (100 từ/Unit)</button>
+    <button class="tab-btn" data-tab="tab-irreg">⚡ Bất Quy Tắc V1–V2–V3</button>
+  </nav>
+</div>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">HỆ THỐNG LUYỆN THI & TỔNG HỢP TIẾNG ANH LỚP 8 · 12 THÌ</div>
+      <h1>Chinh Phục Toàn Diện Ngữ Pháp & Từ Vựng</h1>
+      <p>Đạt trọn vẹn <strong>10/10 điểm</strong> để tự động tăng độ khó thêm <strong>+1 cấp</strong>. Nếu chưa đạt 10/10, hệ thống tự động tạo bộ 10 câu hỏi mới khác hoàn toàn ở cùng cấp độ kèm giải thích chi tiết từng câu.</p>
+    </div>
+    <div class="profile-card">
+      <small>Người thực hiện / Học viên</small>
+      <strong>Đỗ Ngọc Nhân Hiếu</strong>
+      <span id="heroLevelSub">Cấp độ hiện tại: Level 1</span>
+    </div>
+  </section>
+
+  <!-- TAB 1: QUIZ -->
+  <section id="tab-quiz" class="view active">
+    <div class="panel">
+      <div id="quizScreen">
+        <div class="stats-row">
+          <div class="stat-box"><small>Câu hỏi hiện tại</small><strong id="qProgressText">1 / 10</strong></div>
+          <div class="stat-box"><small>Điểm số đạt được</small><strong id="qScoreText">0 / 10</strong></div>
+          <div class="stat-box"><small>Chuyên đề</small><strong id="qTopicText">Ngữ pháp</strong></div>
+          <div class="stat-box"><small>Điều kiện lên cấp</small><strong>10 / 10 điểm</strong></div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="qProgressFill"></div></div>
+        <div class="q-pill" id="qTag">CHUYÊN ĐỀ</div>
+        <div class="q-title" id="qTitle">Đang khởi tạo câu hỏi...</div>
+        <div class="options-grid" id="qOptions"></div>
+        <div class="explain-panel" id="qExplain"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-soft" id="btnShuffleSet" type="button">↻ Đổi bộ 10 câu mới</button>
+          <button class="btn btn-primary" id="btnNextQuestion" type="button" disabled>Câu tiếp theo →</button>
+        </div>
+      </div>
+
+      <div class="summary-screen" id="summaryScreen">
+        <div style="font-size:12.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:1.3px">BẢNG KẾT QUẢ · NGƯỜI LÀM: ĐỖ NGỌC NHÂN HIẾU</div>
+        <div class="score-hero" id="finalScoreText">0 / 10</div>
+        <h2 id="finalHeading" style="margin-bottom:8px"></h2>
+        <p id="finalNote" style="color:var(--muted);max-width:640px;margin:0 auto 22px"></p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="btnContinue" type="button">Tiếp tục →</button>
+          <button class="btn btn-soft" id="btnResetLevel" type="button">Đặt lại về Level 1</button>
+        </div>
+        <div class="review-stack" id="reviewStack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 2 BẢNG TỔNG HỢP 12 THÌ -->
+  <section id="tab-tenses" class="view">
+    <div class="panel">
+      <div class="sec-head">📊 Bảng 1: Tổng Hợp Công Thức & Cách Dùng 12 Thì Tiếng Anh</div>
+      <div class="sec-desc">Hệ thống đầy đủ cấu trúc Khẳng định (+), Phủ định (-), Nghi vấn (?) và bản chất sử dụng của 12 thì.</div>
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">Tên Thì (Tense)</th>
+              <th style="width:34%">Công Thức (+ / - / ?)</th>
+              <th style="width:26%">Cách Dùng Cốt Lõi</th>
+              <th style="width:22%">Ví Dụ Minh Họa</th>
+            </tr>
+          </thead>
+          <tbody id="tenseFormulaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="sec-head">🔍 Bảng 2: Tổng Hợp Dấu Hiệu Nhận Biết 12 Thì Tiếng Anh</div>
+      <div class="sec-desc">Tra cứu nhanh các trạng từ thời gian, liên từ và ngữ cảnh nhận diện chính xác từng thì trong đề thi.</div>
+      <div class="table-box" style="margin-bottom:0">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%">Tên Thì (Tense)</th>
+              <th style="width:36%">Trạng Từ & Cụm Từ Nhận Biết</th>
+              <th style="width:26%">Cấu Trúc / Ngữ Cảnh Đi Kèm</th>
+              <th style="width:20%">Mẹo Phân Biệt Nhanh</th>
+            </tr>
+          </thead>
+          <tbody id="tenseSignalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: NGỮ PHÁP LỚP 8 -->
+  <section id="tab-grammar8" class="view">
+    <div class="panel">
+      <div class="sec-head">📘 Hệ Thống Trọng Tâm Ngữ Pháp Tiếng Anh Lớp 8</div>
+      <div class="sec-desc">Đầy đủ 12 chuyên đề ngữ pháp trọng tâm chương trình Tiếng Anh Lớp 8 (Global Success) kèm công thức và lưu ý tránh bẫy.</div>
+      <div class="g-grid" id="grammar8Grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TỪ VỰNG 12 UNIT (100 TỪ / UNIT) -->
+  <section id="tab-vocab" class="view">
+    <div class="panel">
+      <div class="sec-head">📚 Kho Từ Vựng Tiếng Anh Lớp 8 — Đủ 12 Unit (100 Từ / Unit)</div>
+      <div class="sec-desc">Tổng cộng 1.200 từ vựng bám sát 12 Unit lớp 8, có phiên âm IPA, từ loại, nghĩa tiếng Việt và phát âm giọng đọc.</div>
+      <div class="filter-bar">
+        <select class="select-ctrl" id="unitSelect"></select>
+        <input class="input-ctrl" id="vocabSearch" type="text" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt trong Unit...">
+      </div>
+      <div class="table-box" style="margin-bottom:0">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:7%">STT</th>
+              <th style="width:24%">Từ Vựng</th>
+              <th style="width:22%">Phiên Âm (IPA)</th>
+              <th style="width:11%">Từ Loại</th>
+              <th style="width:26%">Nghĩa Tiếng Việt</th>
+              <th style="width:10%">Phát Âm</th>
+            </tr>
+          </thead>
+          <tbody id="vocabBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ĐỘNG TỪ BẤT QUY TẮC -->
+  <section id="tab-irreg" class="view">
+    <div class="panel">
+      <div class="sec-head">⚡ Bảng Động Từ Bất Quy Tắc (V1 – V2 – V3)</div>
+      <div class="sec-desc">Tra cứu nhanh động từ nguyên mẫu (V1), quá khứ đơn (V2), quá khứ phân từ (V3) và nghĩa tiếng Việt.</div>
+      <div class="filter-bar">
+        <input class="input-ctrl" id="irregSearch" type="text" placeholder="Nhập V1, V2, V3 hoặc nghĩa tiếng Việt (ví dụ: go, went, gone, viết)...">
+      </div>
+      <div class="table-box" style="margin-bottom:0">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:7%">STT</th>
+              <th style="width:18%">Nguyên Mẫu (V1)</th>
+              <th style="width:21%">Quá Khứ Đơn (V2)</th>
+              <th style="width:22%">Quá Khứ Phân Từ (V3)</th>
+              <th style="width:22%">Nghĩa Tiếng Việt</th>
+              <th style="width:10%">Nghe</th>
+            </tr>
+          </thead>
+          <tbody id="irregBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>English Master Studio</strong> · Người làm: <strong>Đỗ Ngọc Nhân Hiếu</strong> · Hệ thống Quiz Tăng Cấp & Ngữ Pháp Lớp 8 – 12 Thì
+</footer>
+
+<script>
+const TENSES_DATA = [
+  {name:"1. Hiện tại đơn\n(Present Simple)",formula:"(+) S + V(s/es) | S + am/is/are\n(-) S + do/does + not + V0\n(?) Do/Does + S + V0?",use:"Diễn tả thói quen lặp lại, sự thật hiển nhiên, chân lý, lịch trình tàu xe/máy bay cố định.",ex:"She goes to school every day.\nThe sun rises in the East.",signals:"always, usually, often, sometimes, seldom, rarely, never, every day/week/month, once/twice a week...",context:"Mệnh đề chỉ thời gian/điều kiện loại 1 (If, When, As soon as + HTĐ).",tip:"Chủ ngữ ngôi 3 số ít (He/She/It) nhớ chia V-s/es hoặc trợ động từ does."},
+  {name:"2. Hiện tại tiếp diễn\n(Present Continuous)",formula:"(+) S + am/is/are + V-ing\n(-) S + am/is/are + not + V-ing\n(?) Am/Is/Are + S + V-ing?",use:"Hành động đang xảy ra ngay lúc nói; kế hoạch chắc chắn trong tương lai gần; sự phàn nàn với 'always'.",ex:"They are studying English now.\nHe is always coming late!",signals:"now, right now, at the moment, at present, today, this week; câu mệnh lệnh: Look!, Listen!, Be quiet!",context:"Không dùng với động từ chỉ tri giác/trạng thái (know, understand, love, want, need...).",tip:"Thấy dấu chấm than (!) đầu câu như 'Look! The bus is coming' → chia HTTD."},
+  {name:"3. Hiện tại hoàn thành\n(Present Perfect)",formula:"(+) S + have/has + V3/ed\n(-) S + have/has + not + V3/ed\n(?) Have/Has + S + V3/ed?",use:"Hành động bắt đầu trong quá khứ kéo dài đến hiện tại; hành động vừa mới xảy ra hoặc chưa rõ thời điểm.",ex:"I have lived here since 2020.\nShe has just finished her homework.",signals:"just, recently, lately, already, yet, ever, never, since + mốc TG, for + khoảng TG, so far, up to now.",context:"This is the first/second time + S + have/has + V3/ed; S + have/has + V3 + since + S + V2/ed.",tip:"Since + mốc thời gian (2020, last year); For + khoảng thời gian (3 years, two weeks)."},
+  {name:"4. Hiện tại hoàn thành tiếp diễn\n(Present Perfect Continuous)",formula:"(+) S + have/has + been + V-ing\n(-) S + have/has + not + been + V-ing\n(?) Have/Has + S + been + V-ing?",use:"Nhấn mạnh tính liên tục, kéo dài không ngừng của hành động từ quá khứ đến hiện tại (và có thể tiếp tục).",ex:"It has been raining for three hours.\nI have been waiting for you all morning.",signals:"all day, all week, all morning, for hours, since early morning, how long...",context:"Thường đi kèm các động từ mang tính kéo dài (wait, rain, study, work, live).",tip:"HTHT nhấn mạnh KẾT QUẢ (đã làm được bao nhiêu); HTHTTD nhấn mạnh QUÁ TRÌNH liên tục."},
+  {name:"5. Quá khứ đơn\n(Past Simple)",formula:"(+) S + V2/ed | S + was/were\n(-) S + did + not + V0\n(?) Did + S + V0?",use:"Hành động đã xảy ra và chấm dứt hoàn toàn tại một thời điểm xác định trong quá khứ.",ex:"We visited Da Nang last summer.\nHe didn't go to school yesterday.",signals:"yesterday, last night/week/month/year, ... ago, in 2010, in the past, when I was a child.",context:"Chuỗi hành động xảy ra nối tiếp nhau trong quá khứ; câu điều kiện loại 2; câu ước Wish ở hiện tại.",tip:"Có mốc thời gian cụ thể đã qua → dùng Quá khứ đơn (không dùng Hiện tại hoàn thành)."},
+  {name:"6. Quá khứ tiếp diễn\n(Past Continuous)",formula:"(+) S + was/were + V-ing\n(-) S + was/were + not + V-ing\n(?) Was/Were + S + V-ing?",use:"Hành động đang diễn ra tại một thời điểm xác định trong quá khứ; hành động đang xảy ra thì hành động khác xen vào.",ex:"At 8 PM yesterday, I was reading.\nWhen he called, she was cooking.",signals:"at + giờ + thời gian quá khứ (at 9 PM last night), at this time yesterday, while, when.",context:"Hành động đang diễn ra (QKTD) + when + hành động xen vào (QKĐ); hai hành động song song dùng 'while'.",tip:"While thường đi với QKTD (hai việc cùng đang diễn ra song song trong quá khứ)."},
+  {name:"7. Quá khứ hoàn thành\n(Past Perfect)",formula:"(+) S + had + V3/ed\n(-) S + had + not + V3/ed\n(?) Had + S + V3/ed?",use:"Hành động xảy ra và hoàn tất TRƯỚC một hành động khác hoặc trước một thời điểm trong quá khứ.",ex:"By the time we arrived, the train had left.\nShe had done her work before she went out.",signals:"before, after, by the time, prior to, as soon as, until, by + mốc thời gian quá khứ (by 2020).",context:"Before + QKĐ, QKHT | After + QKHT, QKĐ | By the time + QKĐ, QKHT.",tip:"Xảy ra trước → Quá khứ hoàn thành (had V3); xảy ra sau → Quá khứ đơn (V2)."},
+  {name:"8. Quá khứ hoàn thành tiếp diễn\n(Past Perfect Continuous)",formula:"(+) S + had + been + V-ing\n(-) S + had + not + been + V-ing\n(?) Had + S + been + V-ing?",use:"Nhấn mạnh quá trình kéo dài liên tục của một hành động trước khi một hành động quá khứ khác xảy ra.",ex:"They had been talking for an hour before Tony arrived.",signals:"for + khoảng thời gian + before/when + QKĐ, until then, prior to that time.",context:"Thường giải thích nguyên nhân cho một sự việc ở quá khứ (The road was wet because it had been raining).",tip:"Là phiên bản nhấn mạnh tính liên tục của Quá khứ hoàn thành."},
+  {name:"9. Tương lai đơn\n(Future Simple)",formula:"(+) S + will + V0\n(-) S + will + not (won't) + V0\n(?) Will + S + V0?",use:"Quyết định tức thì ngay lúc nói; dự đoán không có căn cứ chắc chắn; lời hứa, lời đề nghị, yêu cầu.",ex:"I think it will rain tomorrow.\nI'll help you carry that heavy bag.",signals:"tomorrow, next week/month/year, in + thời gian tương lai (in 2030), soon, someday, think, believe, hope, promise.",context:"Mệnh đề chính của câu điều kiện loại 1 (If + HTĐ, S + will + V0).",tip:"Quyết định bột phát lúc nói dùng 'will'; có kế hoạch từ trước dùng 'be going to'."},
+  {name:"10. Tương lai tiếp diễn\n(Future Continuous)",formula:"(+) S + will + be + V-ing\n(-) S + will + not + be + V-ing\n(?) Will + S + be + V-ing?",use:"Hành động sẽ đang diễn ra tại một thời điểm xác định trong tương lai.",ex:"At 9 AM tomorrow, we will be taking our English exam.",signals:"at + giờ + thời gian tương lai (at 8 PM tomorrow), at this time next week/month/year.",context:"Hành động đang diễn ra trong tương lai thì có hành động khác xen vào (chia HTĐ).",tip:"Có giờ cụ thể + thời gian tương lai → chia ngay Tương lai tiếp diễn."},
+  {name:"11. Tương lai hoàn thành\n(Future Perfect)",formula:"(+) S + will + have + V3/ed\n(-) S + will + not + have + V3/ed\n(?) Will + S + have + V3/ed?",use:"Hành động sẽ được hoàn tất TRƯỚC một thời điểm hoặc một hành động khác trong tương lai.",ex:"By next month, I will have finished this course.",signals:"by + mốc thời gian tương lai (by tomorrow, by 2030), by the end of + TG tương lai, by the time + HTĐ.",context:"By the time + S + V(s/es) (HTĐ), S + will have + V3/ed.",tip:"Cứ thấy 'By + mốc tương lai' hoặc 'By the time + HTĐ' → chọn Tương lai hoàn thành."},
+  {name:"12. Tương lai hoàn thành tiếp diễn\n(Future Perfect Continuous)",formula:"(+) S + will + have + been + V-ing\n(-) S + will + not + have + been + V-ing\n(?) Will + S + have + been + V-ing?",use:"Nhấn mạnh khoảng thời gian liên tục của hành động tính đến một mốc xác định trong tương lai.",ex:"By next year, she will have been teaching here for 10 years.",signals:"by ... for + khoảng thời gian (By next week, we will have been working here for 5 years).",context:"Kết hợp cả mốc 'By + TG tương lai' và khoảng thời gian 'for + ...'.",tip:"Có cả 'by' (mốc tương lai) lẫn 'for' (khoảng thời gian) → Tương lai hoàn thành tiếp diễn."}
+];
+
+const GRAMMAR_8 = [
+  {title:"1. Động từ chỉ sự yêu / ghét (Verbs of Liking & Disliking)", formula:"adore / love / enjoy / fancy / detest / dislike / mind + V-ing\nlike / prefer / hate + V-ing hoặc to-V", desc:"Sau các động từ chỉ sở thích mức độ mạnh (adore, fancy, detest) bắt buộc dùng V-ing. Ví dụ: Nam detests getting up early."},
+  {title:"2. So sánh hơn của trạng từ (Comparative Adverbs)", formula:"Trạng từ ngắn: adv + -er + than (harder, faster, earlier)\nTrạng từ dài: more/less + adv + than (more fluently, more carefully)", desc:"Bất quy tắc cần nhớ: well → better, badly → worse, far → farther/further. Ví dụ: Farmers work harder at harvest time."},
+  {title:"3. Câu đơn, Câu ghép & Câu phức (Simple, Compound & Complex)", formula:"Câu ghép: MĐ1 + , and/but/so/or + MĐ2 hoặc ; however/therefore/otherwise,\nCâu phức: Although/Because/When/If + MĐ phụ, MĐ chính", desc:"Lưu ý dấu câu: 'however' và 'therefore' đứng giữa 2 mệnh đề thường có dấu chấm phẩy (;) trước và dấu phẩy (,) sau."},
+  {title:"4. Câu hỏi Wh- & Câu hỏi Yes/No (Questions)", formula:"Wh-word + trợ động từ (do/does/did/will/have...) + S + V?\nHow many + N(đếm được số nhiều) | How much + N(không đếm được)", desc:"Dùng hỏi thông tin về các dân tộc Việt Nam, phong tục tập quán. Ví dụ: How many ethnic groups are there in Viet Nam?"},
+  {title:"5. Danh từ đếm được & Không đếm được (Countable & Uncountable)", formula:"a/an/many/a few/few + N(số nhiều)\nmuch/a little/little + N(không đếm được) | some/any/a lot of + cả hai", desc:"Một số danh từ luôn không đếm được ở lớp 8: information, advice, furniture, luggage, rice, water, music."},
+  {title:"6. Mạo từ (Articles: a, an, the, Ø)", formula:"a/an: nhắc lần đầu, số ít đếm được | the: đã xác định, duy nhất, so sánh nhất\nØ (Zero article): tên bữa ăn, môn học, ngôn ngữ, quốc gia (trừ the USA, the UK)", desc:"Ví dụ: We had lunch at noon. The lunch was delicious."},
+  {title:"7. Câu điều kiện loại 1 (First Conditional) & Unless", formula:"If + S + V(s/es) (HTĐ), S + will/can/may/should + V0\nUnless = If ... not (Trừ khi / Nếu không)", desc:"Diễn tả điều kiện có thật ở hiện tại hoặc tương lai. Ví dụ: Unless you hurry, you will miss the bus."},
+  {title:"8. Thì Quá khứ tiếp diễn với When & While", formula:"S + was/were + V-ing + when + S + V2/ed\nWhile + S + was/were + V-ing, S + was/were + V-ing", desc:"Dùng trong Unit 9 (Thiên tai) để kể lại việc đang xảy ra khi thiên tai ập đến. Ví dụ: They were sleeping when the earthquake struck."},
+  {title:"9. Giới từ chỉ thời gian & nơi chốn (Prepositions)", formula:"Thời gian: in (tháng/năm/mùa/buổi) | on (ngày/thứ) | at (giờ/noon/night)\nNơi chốn: in, on, at, under, next to, in front of, opposite, between", desc:"Cụm cố định: on time (đúng giờ), in time (kịp giờ), at the weekend, on New Year's Eve."},
+  {title:"10. Đại từ sở hữu & Sở hữu kép (Possessive Pronouns)", formula:"mine, yours, his, hers, ours, theirs (đứng độc lập thay cho Tính từ sở hữu + N)\nSở hữu kép: a/an/this/that + N + of + mine/yours/his/hers...", desc:"Ví dụ: This tablet is mine. / He is a friend of mine (Một người bạn của tôi)."},
+  {title:"11. Câu tường thuật dạng kể (Reported Speech - Statements)", formula:"S + said (that) / told + O + (that) + S + V(lùi thì)\nLùi thì: HTĐ → QKĐ | HTTD → QKTD | will → would | can → could", desc:"Đổi trạng từ: now → then, today → that day, tomorrow → the next day, here → there, this → that."},
+  {title:"12. Câu tường thuật dạng câu hỏi (Reported Questions)", formula:"Yes/No: S + asked (+ O) + if/whether + S + V(lùi thì)\nWh-question: S + asked (+ O) + Wh-word + S + V(lùi thì)", desc:"Tuyệt đối KHÔNG đảo ngữ trong câu hỏi tường thuật (đưa chủ ngữ lên trước động từ). Ví dụ: She asked me where I lived."}
+];
+
+const QUIZ_BANK = [
+  [
+    ["Nam adores ___ origami in his free time.",["fold","folding","to folding","folded"],1,"Sau động từ chỉ sự yêu thích 'adore' ta dùng V-ing (Unit 1 lớp 8).","Ngữ pháp Lớp 8 · Verbs of Liking"],
+    ["She ___ to school by bicycle every morning.",["go","goes","is going","went"],1,"'Every morning' là dấu hiệu thì Hiện tại đơn; chủ ngữ số ít 'She' → goes.","12 Thì · Present Simple"],
+    ["Listen! Someone ___ at the front door.",["knocks","knocked","is knocking","has knocked"],2,"Câu mệnh lệnh 'Listen!' báo hiệu hành động đang xảy ra ngay lúc nói → Hiện tại tiếp diễn.","12 Thì · Present Continuous"],
+    ["My brother detests ___ up early on Sundays.",["get","gets","getting","got"],2,"'Detest' (căm ghét) luôn đi kèm V-ing (Unit 1 lớp 8).","Ngữ pháp Lớp 8 · Verbs of Liking"],
+    ["The Earth ___ around the Sun.",["revolve","revolves","is revolving","revolved"],1,"Sự thật hiển nhiên, chân lý khoa học luôn chia ở Hiện tại đơn.","12 Thì · Present Simple"],
+    ["There isn't ___ milk left in the fridge.",["some","many","any","a few"],2,"'Milk' là danh từ không đếm được và câu ở thể phủ định nên dùng 'any'.","Ngữ pháp Lớp 8 · Quantifiers"],
+    ["Look! The children ___ kites on the paddy field.",["fly","flew","are flying","have flown"],2,"'Look!' cho thấy hành động đang diễn ra trước mắt → are flying.","12 Thì · Present Continuous"],
+    ["Do you fancy ___ out with us tonight?",["hang","hanging","to hang","hung"],1,"Cấu trúc: fancy + V-ing (thích làm gì).","Ngữ pháp Lớp 8 · Verbs of Liking"],
+    ["My birthday is ___ October 15th.",["in","at","on","by"],2,"Dùng giới từ 'on' trước ngày tháng cụ thể.","Ngữ pháp Lớp 8 · Prepositions"],
+    ["We usually ___ dinner at 7 PM.",["have","has","are having","had"],0,"'Usually' là dấu hiệu Hiện tại đơn; chủ ngữ 'We' dùng động từ nguyên mẫu 'have'.","12 Thì · Present Simple"],
+    ["He is very keen ___ playing chess.",["at","in","on","with"],2,"Cụm tính từ lớp 8: be keen on + V-ing (say mê làm gì).","Ngữ pháp Lớp 8 · Unit 1"],
+    ["Right now, my mother ___ dinner in the kitchen.",["cooks","cooked","is cooking","has cooked"],2,"'Right now' là dấu hiệu đặc trưng của Hiện tại tiếp diễn.","12 Thì · Present Continuous"],
+    ["She bought ___ umbrella because it was raining.",["a","an","the","Ø"],1,"'Umbrella' bắt đầu bằng nguyên âm /ʌ/ và nhắc đến lần đầu → dùng 'an'.","Ngữ pháp Lớp 8 · Articles"],
+    ["How ___ ethnic groups are there in Viet Nam?",["much","many","little","any"],1,"'Ethnic groups' là danh từ đếm được số nhiều nên dùng 'How many'.","Ngữ pháp Lớp 8 · Unit 4"],
+    ["They ___ watching TV at the moment.",["is","am","are","be"],2,"'At the moment' → Hiện tại tiếp diễn; 'They' đi với 'are'.","12 Thì · Present Continuous"]
+  ],
+  [
+    ["Farmers work ___ during harvest time than usual.",["hard","harder","more hard","hardest"],1,"'Hard' là trạng từ ngắn nên dạng so sánh hơn là 'harder' (Unit 2 lớp 8).","Ngữ pháp Lớp 8 · Comparative Adverbs"],
+    ["We ___ a wonderful time in Sa Pa last summer.",["have","had","were having","will have"],1,"'Last summer' là mốc thời gian quá khứ đã chấm dứt → Quá khứ đơn (had).","12 Thì · Past Simple"],
+    ["If it rains tomorrow, we ___ our picnic.",["cancel","cancelled","will cancel","would cancel"],2,"Câu điều kiện loại 1: If + Hiện tại đơn, S + will + V0.","Ngữ pháp Lớp 8 · First Conditional"],
+    ["She speaks English ___ than her sister.",["fluent","more fluently","fluenter","most fluently"],1,"'Fluently' là trạng từ dài → so sánh hơn dùng 'more fluently'.","Ngữ pháp Lớp 8 · Comparative Adverbs"],
+    ["I think robots ___ replace human teachers in the future.",["replace","replaced","will replace","have replaced"],2,"Dự đoán không có căn cứ chắc chắn với 'I think... in the future' → Tương lai đơn.","12 Thì · Future Simple"],
+    ["Unless you ___ harder, you won't pass the exam.",["study","studied","will study","don't study"],0,"Unless = If ... not (nên mệnh đề sau Unless chia khẳng định ở Hiện tại đơn).","Ngữ pháp Lớp 8 · Unit 6"],
+    ["Yesterday, he ___ to school because he was sick.",["didn't go","doesn't go","wasn't go","hasn't gone"],0,"Phủ định ở Quá khứ đơn với động từ thường dùng: didn't + V0.","12 Thì · Past Simple"],
+    ["This smartphone is not yours; it is ___.",["my","me","mine","I"],2,"Đại từ sở hữu 'mine' đứng độc lập thay thế cho 'my smartphone' (Unit 10 lớp 8).","Ngữ pháp Lớp 8 · Possessive Pronouns"],
+    ["___ he studied very hard, he didn't get the highest score.",["Because","Although","However","Therefore"],1,"Hai mệnh đề mang nghĩa tương phản đứng đầu câu → dùng liên từ 'Although'.","Ngữ pháp Lớp 8 · Complex Sentences"],
+    ["She promised she ___ me as soon as she arrived.",["calls","called","would call","has called"],2,"Trong ngữ cảnh lời hứa lùi thì quá khứ: will → would.","12 Thì · Future in the Past"],
+    ["A horse can run ___ than a buffalo.",["fast","faster","more fast","fastest"],1,"'Fast' vừa là tính từ vừa là trạng từ ngắn → so sánh hơn là 'faster'.","Ngữ pháp Lớp 8 · Unit 2"],
+    ["We ___ Ha Long Bay two years ago.",["visit","visited","have visited","were visiting"],1,"'Two years ago' là dấu hiệu nhận biết Quá khứ đơn.","12 Thì · Past Simple"],
+    ["You should put on your coat; ___, you will catch a cold.",["however","therefore","otherwise","although"],2,"'Otherwise' (nếu không thì) nối hai mệnh đề chỉ hệ quả trái ngược (Unit 3 lớp 8).","Ngữ pháp Lớp 8 · Compound Sentences"],
+    ["He is a close friend of ___.",["me","my","mine","I"],2,"Cấu trúc sở hữu kép lớp 8: a + N + of + đại từ sở hữu (mine).","Ngữ pháp Lớp 8 · Unit 10"],
+    ["I'm thirsty. — I ___ you a glass of cold water.",["bring","brought","will bring","am bringing"],2,"Quyết định tức thì ngay tại thời điểm nói → dùng Tương lai đơn (will bring).","12 Thì · Future Simple"]
+  ],
+  [
+    ["When the earthquake ___, everyone in the village was sleeping.",["struck","was striking","has struck","strikes"],0,"Hành động đang diễn ra (was sleeping - QKTD) thì hành động khác xen vào (struck - QKĐ).","12 Thì · Past Continuous vs Past Simple"],
+    ["I ___ this science book three times so far.",["read","have read","am reading","was reading"],1,"'So far' (cho đến nay) là dấu hiệu của thì Hiện tại hoàn thành.","12 Thì · Present Perfect"],
+    ["While my mother was cooking, my father ___ the newspaper.",["read","reads","was reading","has read"],2,"Hai hành động diễn ra song song trong quá khứ nối bằng 'While' → cả hai chia QKTD.","12 Thì · Past Continuous"],
+    ["They have lived in this stilt house ___ more than twenty years.",["since","for","during","in"],1,"'More than twenty years' là khoảng thời gian → dùng 'for' trong HTHT.","12 Thì · Present Perfect"],
+    ["The storm was very severe; ___, many houses were destroyed.",["however","therefore","otherwise","although"],1,"'Therefore' (do đó, vì vậy) chỉ mối quan hệ nguyên nhân - kết quả trong câu ghép.","Ngữ pháp Lớp 8 · Compound Sentences"],
+    ["At 8 o'clock last night, we ___ a documentary about outer space.",["watched","were watching","have watched","watch"],1,"Giờ cụ thể + thời gian quá khứ (At 8 o'clock last night) → Quá khứ tiếp diễn.","12 Thì · Past Continuous"],
+    ["Have you ___ seen a lunar eclipse in real life?",["never","ever","yet","since"],1,"'Ever' (đã từng) thường dùng trong câu hỏi ở thì Hiện tại hoàn thành.","12 Thì · Present Perfect"],
+    ["She hasn't finished her science project ___.",["already","just","yet","ever"],2,"'Yet' (chưa) đứng cuối câu phủ định hoặc nghi vấn ở Hiện tại hoàn thành.","12 Thì · Present Perfect"],
+    ["My sister dances ___ than anyone else in her club.",["graceful","gracefully","more gracefully","most gracefully"],2,"Trạng từ dài 'gracefully' → so sánh hơn dùng 'more gracefully'.","Ngữ pháp Lớp 8 · Unit 2"],
+    ["___ the heavy rain, the festival goers still joined the parade.",["Although","Despite","Because","However"],1,"'The heavy rain' là cụm danh từ nên dùng giới từ 'Despite' (mặc dù).","Ngữ pháp Lớp 8 · Connectors"],
+    ["We have known each other ___ we were in grade 6.",["for","since","when","while"],1,"Mệnh đề sau 'since' chia Quá khứ đơn, mệnh đề chính chia Hiện tại hoàn thành.","12 Thì · Present Perfect"],
+    ["What ___ you doing when I called you yesterday afternoon?",["was","were","did","are"],1,"Chủ ngữ 'you' ở Quá khứ tiếp diễn dùng trợ động từ 'were'.","12 Thì · Past Continuous"],
+    ["This is the first time I ___ five-colour sticky rice.",["eat","ate","have eaten","am eating"],2,"Cấu trúc: This is the first/second time + S + have/has + V3/ed.","12 Thì · Present Perfect"],
+    ["You need to study harder; ___, you might fail the midterm test.",["therefore","however","otherwise","moreover"],2,"'Otherwise' (nếu không thì) đưa ra cảnh báo hệ quả.","Ngữ pháp Lớp 8 · Unit 3"],
+    ["___ Sun rises in the East and sets in the West.",["A","An","The","Ø"],2,"Dùng mạo từ 'The' trước các vật thể duy nhất (the Sun, the Moon, the Earth).","Ngữ pháp Lớp 8 · Articles"]
+  ],
+  [
+    ["She said that she ___ to Mars in the future if possible.",["will travel","would travel","travels","traveled"],1,"Câu tường thuật (Unit 11-12 lớp 8): lùi thì 'will' → 'would'.","Ngữ pháp Lớp 8 · Reported Speech"],
+    ["By the time the rescue workers arrived, the villagers ___ to a safe place.",["evacuated","have evacuated","had evacuated","were evacuating"],2,"Hành động sơ tán xảy ra TRƯỚC khi đội cứu hộ tới → Quá khứ hoàn thành (had evacuated).","12 Thì · Past Perfect"],
+    ["Tom asked me where I ___ from.",["come","came","am coming","will come"],1,"Câu hỏi tường thuật Wh-: không đảo ngữ và lùi thì 'come' → 'came'.","Ngữ pháp Lớp 8 · Reported Questions"],
+    ["At this time next week, we ___ our final exam.",["will take","will be taking","take","have taken"],1,"'At this time next week' là dấu hiệu đặc trưng của Tương lai tiếp diễn.","12 Thì · Future Continuous"],
+    ["After she ___ her homework, she went out to hang out with friends.",["finishes","finished","had finished","has finished"],2,"Hành động xảy ra trước (After) dùng Quá khứ hoàn thành; hành động sau dùng Quá khứ đơn.","12 Thì · Past Perfect"],
+    ["The teacher asked us ___ we liked learning online.",["that","if","what","who"],1,"Tường thuật câu hỏi Yes/No dùng 'if' hoặc 'whether' (Unit 11 lớp 8).","Ngữ pháp Lớp 8 · Reported Questions"],
+    ["He told me that he ___ a new telescope the day before.",["buys","bought","had bought","has bought"],2,"'The day before' (từ 'yesterday' đổi sang) → lùi Quá khứ đơn thành Quá khứ hoàn thành (had bought).","Ngữ pháp Lớp 8 · Reported Speech"],
+    ["It ___ continuously for four hours before the flood occurred.",["rained","has been raining","had been raining","was raining"],2,"Nhấn mạnh sự kéo dài liên tục trước một sự kiện quá khứ → Quá khứ hoàn thành tiếp diễn.","12 Thì · Past Perfect Continuous"],
+    ["My friend asked me what I ___ at 9 PM the previous night.",["am doing","was doing","had been doing","did"],1,"Lùi thì trong câu tường thuật: QKTD 'was doing' phù hợp ngữ cảnh đang diễn ra lúc 9h tối hôm trước.","Ngữ pháp Lớp 8 · Reported Questions"],
+    ["Before we moved to Hai Phong, we ___ in a small village for ten years.",["lived","have lived","had lived","live"],2,"Hành động xảy ra trước mốc quá khứ 'Before we moved' → Quá khứ hoàn thành.","12 Thì · Past Perfect"],
+    ["Don't phone me between 7 and 8 tonight; we ___ dinner then.",["will have","will be having","have","are having"],1,"Hành động sẽ đang diễn ra tại một khoảng thời gian xác định trong tương lai → Tương lai tiếp diễn.","12 Thì · Future Continuous"],
+    ["Nam said he was going to visit his grandparents ___.",["tomorrow","the following day","next day","yesterday"],1,"Trong câu tường thuật, 'tomorrow' đổi thành 'the following day' hoặc 'the next day'.","Ngữ pháp Lớp 8 · Reported Speech"],
+    ["Scarcely had I entered the house ___ the phone rang.",["than","when","then","while"],1,"Cấu trúc đảo ngữ Quá khứ hoàn thành: Scarcely + had + S + V3 + when + S + V2.","12 Thì · Past Perfect"],
+    ["Scientists said that there ___ liquid water beneath the surface of Mars.",["may be","might be","can be","will be"],1,"Lùi thì động từ khuyết thiếu trong câu tường thuật: may → might.","Ngữ pháp Lớp 8 · Unit 12"],
+    ["She ___ for two hours, so her eyes are very tired now.",["has been reading","had been reading","is reading","reads"],0,"Hành động bắt đầu trong quá khứ kéo dài liên tục đến hiện tại để lại kết quả ở hiện tại → HTHTTD.","12 Thì · Present Perfect Continuous"]
+  ],
+  [
+    ["By the end of this year, scientists ___ a new vaccine for the virus.",["will develop","will have developed","develop","are developing"],1,"'By the end of + thời gian tương lai' → dấu hiệu của Tương lai hoàn thành (will have + V3).","12 Thì · Future Perfect"],
+    ["By the time you return from your trip, I ___ building the model spaceship.",["will finish","will have finished","finished","have finished"],1,"Cấu trúc: By the time + Hiện tại đơn, S + will have + V3 (Tương lai hoàn thành).","12 Thì · Future Perfect"],
+    ["By next September, Mrs. Lan ___ English at our school for 15 years.",["will teach","will have taught","will have been teaching","teaches"],2,"Có cả 'By + mốc tương lai' và 'for + khoảng thời gian' → Tương lai hoàn thành tiếp diễn.","12 Thì · Future Perfect Continuous"],
+    ["If I ___ you, I would spend more time practising English speaking.",["am","was","were","had been"],2,"Câu điều kiện loại 2 giả định trái hiện tại: dùng 'were' cho tất cả các ngôi.","Ngữ pháp Nâng Cao · Conditionals"],
+    ["The communal house ___ of wood and bamboo by local artisans.",["builds","is built","built","has built"],1,"Câu bị động thì Hiện tại đơn: S + am/is/are + V3/ed.","Ngữ pháp Nâng Cao · Passive Voice"],
+    ["I wish I ___ enough money to buy that high-tech telescope right now.",["have","had","will have","have had"],1,"Câu ước Wish trái với thực tế hiện tại → lùi về Quá khứ đơn (had).","Ngữ pháp Nâng Cao · Wish Clauses"],
+    ["Neither the teacher nor the students ___ aware of the schedule change.",["is","are","was","has been"],1,"Cấu trúc Neither... nor...: động từ chia theo chủ ngữ đứng gần nó nhất ('the students' → số nhiều).","Ngữ pháp Nâng Cao · Subject-Verb Agreement"],
+    ["No sooner ___ the station than the train departed.",["we had reached","had we reached","we reached","did we reach"],1,"Đảo ngữ với No sooner: No sooner + had + S + V3 + than + S + V2.","12 Thì · Inversion"],
+    ["The more you practice, ___ you will become.",["the confident","the more confident","more confident","most confident"],1,"Cấu trúc so sánh kép 'Càng... càng...': The + so sánh hơn + S + V, the + so sánh hơn + S + V.","Ngữ pháp Nâng Cao · Double Comparatives"],
+    ["She suggested ___ single-use plastic bags to protect the environment.",["reduce","to reduce","reducing","reduced"],2,"Sau 'suggest' dùng V-ing (hoặc suggest + that + S + V0).","Ngữ pháp Lớp 8 · Unit 7"],
+    ["Hardly ___ asleep when a loud thunder woke him up.",["he had fallen","had he fallen","he fell","did he fall"],1,"Đảo ngữ Quá khứ hoàn thành: Hardly + had + S + V3 + when + S + V2.","12 Thì · Inversion"],
+    ["If she had known about the typhoon, she ___ her trip.",["would cancel","will cancel","would have cancelled","cancelled"],2,"Câu điều kiện loại 3 (trái với quá khứ): If + had + V3, S + would have + V3.","Ngữ pháp Nâng Cao · Conditionals"],
+    ["By 2035, flying cars ___ a common means of transport in big cities.",["become","will have become","became","have become"],1,"'By + năm trong tương lai (By 2035)' → Tương lai hoàn thành.","12 Thì · Future Perfect"],
+    ["He is believed ___ in a secret laboratory at the moment.",["to work","to be working","working","worked"],1,"Bị động kép với hành động đang diễn ra ở hiện tại: to be + V-ing.","Ngữ pháp Nâng Cao · Passive"],
+    ["It is high time we ___ action to reduce our carbon footprint.",["take","took","will take","have taken"],1,"Cấu trúc 'It is high time + S + V2/ed' (Đã đến lúc ai đó phải làm gì).","Ngữ pháp Nâng Cao · Subjunctive"]
+  ],
+  [
+    ["Had it not been for your timely warning, we ___ trapped in the landslide.",["would be","will be","would have been","had been"],2,"Đảo ngữ điều kiện loại 3: Had it not been for + N, S + would have + V3.","Ngữ pháp Chuyên Sâu · Inversion"],
+    ["Not only ___ the lunar surface, but the rover also collected rock samples.",["it explored","did it explore","it did explore","explored it"],1,"'Not only' đứng đầu câu → đảo trợ động từ 'did' lên trước chủ ngữ 'it'.","Ngữ pháp Chuyên Sâu · Inversion"],
+    ["The professor recommended that every student ___ the experiment carefully.",["conducts","conduct","conducted","will conduct"],1,"Thức giả định (Subjunctive) sau 'recommend that + S + V(nguyên mẫu không chia)'.","Ngữ pháp Chuyên Sâu · Subjunctive"],
+    ["By the time the space probe reaches Jupiter next year, it ___ through space for five years.",["will travel","will have travelled","will have been travelling","travels"],2,"Nhấn mạnh quá trình kéo dài 5 năm tính đến một thời điểm xác định trong tương lai → TLHTTD.","12 Thì · Future Perfect Continuous"],
+    ["Little ___ that their discovery would change modern communication forever.",["they knew","did they know","they had known","knew they"],1,"Trạng từ phủ định 'Little' đứng đầu câu → đảo ngữ Quá khứ đơn (did + S + V0).","Ngữ pháp Chuyên Sâu · Inversion"],
+    ["She talks as if she ___ every planet in the Milky Way.",["visits","visited","had visited","will visit"],2,"Giả định trái với quá khứ sau 'as if' → lùi về Quá khứ hoàn thành (had visited).","Ngữ pháp Chuyên Sâu · Subjunctive"],
+    ["Only after the storm had passed ___ the full extent of the damage.",["the authorities saw","did the authorities see","saw the authorities","had the authorities seen"],1,"'Only after + mệnh đề' đứng đầu câu → đảo ngữ ở mệnh đề chính (did + S + V0).","Ngữ pháp Chuyên Sâu · Inversion"],
+    ["I would rather you ___ your smartphone during family meals.",["don't use","didn't use","not use","won't use"],1,"Cấu trúc 'Would rather + S + V2/ed' diễn tả mong muốn người khác làm gì ở hiện tại.","Ngữ pháp Chuyên Sâu · Structures"],
+    ["The ancient temple, ___ roof was damaged by the typhoon, is being restored.",["which","that","whose","where"],2,"Đại từ quan hệ chỉ sở hữu thay cho 'its roof' → 'whose'.","Ngữ pháp Chuyên Sâu · Relative Clauses"],
+    ["Were the weather better today, we ___ stargazing with our telescope.",["will go","would go","would have gone","went"],1,"Đảo ngữ câu điều kiện loại 2: Were + S + ..., S + would + V0.","Ngữ pháp Chuyên Sâu · Conditionals"],
+    ["He denied ___ confidential data from the research center.",["to leak","leaking","leak","leaked"],1,"Sau 'deny' (phủ nhận đã làm gì) dùng danh động từ V-ing.","Ngữ pháp Chuyên Sâu · Gerunds"],
+    ["So severe ___ that thousands of residents had to be evacuated.",["the flood was","was the flood","did the flood","the flood did"],1,"Đảo ngữ với 'So + adj + be + S + that...'.","Ngữ pháp Chuyên Sâu · Inversion"],
+    ["I regret ___ you that your application has not been successful.",["to inform","informing","inform","informed"],0,"Regret + to-V: lấy làm tiếc khi phải thông báo điều gì (khác với regret + V-ing: hối tiếc việc đã làm).","Ngữ pháp Chuyên Sâu · Verbs"],
+    ["Scarcely had the concert begun ___ the power went out across the district.",["than","when","then","as"],1,"Cặp liên từ đảo ngữ cố định: Scarcely ... when ...","12 Thì · Inversion"],
+    ["A great number of endangered species ___ by habitat loss every year.",["is threatened","are threatened","threatens","has threatened"],1,"'A great number of + N(số nhiều)' luôn chia động từ ở dạng số nhiều.","Ngữ pháp Chuyên Sâu · Agreement"]
+  ]
+];
+
+const UNITS_VOCAB = {"Unit 1: Leisure Time": [["adore", "/əˈdɔː/", "v", "yêu thích, mê mẩn"], ["beads", "/biːdz/", "n", "hạt cườm, chuỗi hạt"], ["bracelets", "/ˈbreɪsləts/", "n", "vòng đeo tay"], ["broccoli", "/ˈbrɒkəli/", "n", "súp lơ xanh"], ["casual", "/ˈkæʒuəl/", "adj", "thường ngày, bình thường"], ["comedy", "/ˈkɒmədi/", "n", "phim hài, hài kịch"], ["connect", "/kəˈnekt/", "v", "kết nối"], ["content", "/ˈkɒntent/", "n", "nội dung"], ["craft", "/krɑːft/", "n", "đồ thủ công"], ["craft kit", "/krɑːft kɪt/", "n", "bộ dụng cụ thủ công"], ["crazy", "/ˈkreɪzi/", "adj", "phát cuồng (be crazy about)"], ["cruel", "/ˈkruːəl/", "adj", "độc ác, tàn nhẫn"], ["detest", "/dɪˈtest/", "v", "căm ghét, ghét cay đắng"], ["DIY", "/ˌdiː aɪ ˈwaɪ/", "n", "tự tay làm lấy"], ["dollhouse", "/ˈdɒlhaʊs/", "n", "nhà búp bê"], ["fancy", "/ˈfænsi/", "v", "mến, thích"], ["fold", "/fəʊld/", "v", "gấp, gập"], ["fond", "/fɒnd/", "adj", "mến, thích (be fond of)"], ["hang out", "/hæŋ aʊt/", "v", "đi chơi với bạn bè"], ["keen", "/kiːn/", "adj", "say mê (be keen on)"], ["keep in touch", "/kiːp ɪn tʌtʃ/", "phr", "giữ liên lạc"], ["knit", "/nɪt/", "v", "đan (len)"], ["leisure", "/ˈleʒə/", "n", "thời gian rảnh rỗi"], ["leisure activity", "/ˈleʒər ækˈtɪvəti/", "n", "hoạt động lúc rảnh"], ["message", "/ˈmesɪdʒ/", "v/n", "nhắn tin, tin nhắn"], ["muscle", "/ˈmʌsl/", "n", "cơ bắp"], ["origami", "/ˌɒrɪˈɡɑːmi/", "n", "gấp giấy Nhật Bản"], ["outdoors", "/ˌaʊtˈdɔːz/", "adv", "ngoài trời"], ["paper folding", "/ˈpeɪpə ˈfəʊldɪŋ/", "n", "gấp giấy"], ["puzzle", "/ˈpʌzl/", "n", "trò chơi giải đố, xếp hình"], ["resort", "/rɪˈzɔːt/", "n", "khu nghỉ dưỡng"], ["snowboarding", "/ˈsnəʊbɔːdɪŋ/", "n", "trượt ván tuyết"], ["stay in shape", "/steɪ ɪn ʃeɪp/", "phr", "giữ dáng"], ["surf the net", "/sɜːf ðə net/", "phr", "lướt mạng"], ["trick", "/trɪk/", "n", "mẹo, thủ thuật"], ["window shopping", "/ˈwɪndəʊ ˈʃɒpɪŋ/", "n", "ngắm đồ qua cửa kính"], ["wool", "/wʊl/", "n", "len, sợi len"], ["arrange", "/əˈreɪndʒ/", "v", "cắm hoa, sắp xếp"], ["flower arranging", "/ˈflaʊər əˈreɪndʒɪŋ/", "n", "nghệ thuật cắm hoa"], ["board game", "/ˈbɔːd ɡeɪm/", "n", "trò chơi trên bàn cờ"], ["cycling", "/ˈsaɪklɪŋ/", "n", "môn đạp xe"], ["jogging", "/ˈdʒɒɡɪŋ/", "n", "chạy bộ thư giãn"], ["hiking", "/ˈhaɪkɪŋ/", "n", "đi bộ leo núi"], ["swimming", "/ˈswɪmɪŋ/", "n", "bơi lội"], ["photography", "/fəˈtɒɡrəfi/", "n", "nhiếp ảnh"], ["gardening", "/ˈɡɑːdnɪŋ/", "n", "làm vườn"], ["painting", "/ˈpeɪntɪŋ/", "n", "vẽ tranh"], ["sketching", "/ˈsketʃɪŋ/", "n", "vẽ phác thảo"], ["pottery", "/ˈpɒtəri/", "n", "đồ gốm"], ["baking", "/ˈbeɪkɪŋ/", "n", "làm bánh nướng"], ["cooking", "/ˈkʊkɪŋ/", "n", "nấu ăn"], ["martial arts", "/ˌmɑːʃl ˈɑːts/", "n", "võ thuật"], ["badminton", "/ˈbædmɪntən/", "n", "cầu lông"], ["chess", "/tʃes/", "n", "cờ vua"], ["cartoon", "/kɑːˈtuːn/", "n", "phim hoạt hình"], ["documentary", "/ˌdɒkjuˈmentri/", "n", "phim tài liệu"], ["action film", "/ˈækʃn fɪlm/", "n", "phim hành động"], ["fiction", "/ˈfɪkʃn/", "n", "tiểu thuyết hư cấu"], ["comic book", "/ˈkɒmɪk bʊk/", "n", "truyện tranh"], ["magazine", "/ˌmæɡəˈziːn/", "n", "tạp chí"], ["hobby", "/ˈhɒbi/", "n", "sở thích"], ["pastime", "/ˈpɑːstaɪm/", "n", "trò tiêu khiển"], ["relax", "/rɪˈlæks/", "v", "thư giãn"], ["relaxing", "/rɪˈlæksɪŋ/", "adj", "mang tính thư giãn"], ["satisfied", "/ˈsætɪsfaɪd/", "adj", "hài lòng"], ["creative", "/kriˈeɪtɪv/", "adj", "sáng tạo"], ["creativity", "/ˌkriːeɪˈtɪvəti/", "n", "sự sáng tạo"], ["imagination", "/ɪˌmædʒɪˈneɪʃn/", "n", "trí tưởng tượng"], ["patient", "/ˈpeɪʃnt/", "adj", "kiên nhẫn"], ["patience", "/ˈpeɪʃns/", "n", "sự kiên nhẫn"], ["skillful", "/ˈskɪlfl/", "adj", "khéo léo, tài giỏi"], ["handmade", "/ˌhændˈmeɪd/", "adj", "làm bằng tay"], ["unique", "/juˈniːk/", "adj", "độc đáo"], ["useful", "/ˈjuːsfl/", "adj", "hữu ích"], ["useless", "/ˈjuːsləs/", "adj", "vô ích"], ["boring", "/ˈbɔːrɪŋ/", "adj", "nhàm chán"], ["bored", "/bɔːd/", "adj", "cảm thấy chán"], ["exciting", "/ɪkˈsaɪtɪŋ/", "adj", "thú vị, hào hứng"], ["excited", "/ɪkˈsaɪtɪd/", "adj", "cảm thấy hào hứng"], ["mental health", "/ˈmentl helθ/", "n", "sức khỏe tinh thần"], ["physical health", "/ˈfɪzɪkl helθ/", "n", "sức khỏe thể chất"], ["stress", "/stres/", "n", "sự căng thẳng"], ["relieve stress", "/rɪˈliːv stres/", "phr", "giảm căng thẳng"], ["socialize", "/ˈsəʊʃəlaɪz/", "v", "giao lưu xã hội"], ["chat", "/tʃæt/", "v/n", "trò chuyện phiếm"], ["upload", "/ˌʌpˈləʊd/", "v", "tải lên"], ["download", "/ˌdaʊnˈləʊd/", "v", "tải xuống"], ["website", "/ˈwebsaɪt/", "n", "trang web"], ["social media", "/ˌsəʊʃl ˈmiːdiə/", "n", "mạng xã hội"], ["screen time", "/ˈskriːn taɪm/", "n", "thời gian dùng thiết bị"], ["addicted", "/əˈdɪktɪd/", "adj", "nghiện (be addicted to)"], ["balance", "/ˈbæləns/", "n/v", "cân bằng"], ["energetic", "/ˌenəˈdʒetɪk/", "adj", "tràn đầy năng lượng"], ["improve", "/ɪmˈpruːv/", "v", "cải thiện"], ["memory", "/ˈmeməri/", "n", "trí nhớ"], ["concentrate", "/ˈkɒnsntreɪt/", "v", "tập trung"], ["benefit", "/ˈbenɪfɪt/", "n/v", "lợi ích"], ["invite", "/ɪnˈvaɪt/", "v", "mời"], ["accept", "/əkˈsept/", "v", "chấp nhận"], ["refuse", "/rɪˈfjuːz/", "v", "từ chối"]], "Unit 2: Life in the Countryside": [["beehive", "/ˈbiːhaɪv/", "n", "tổ ong"], ["brave", "/breɪv/", "adj", "can đảm"], ["buffalo", "/ˈbʌfələʊ/", "n", "con trâu"], ["cattle", "/ˈkætl/", "n", "gia súc"], ["collect", "/kəˈlekt/", "v", "thu gom"], ["combine harvester", "/ˈkɒmbaɪn ˈhɑːvɪstə/", "n", "máy gặt đập liên hợp"], ["countryside", "/ˈkʌntrisaɪd/", "n", "vùng nông thôn"], ["crop", "/krɒp/", "n", "vụ mùa"], ["cultivate", "/ˈkʌltɪveɪt/", "v", "canh tác"], ["dairy", "/ˈdeəri/", "adj/n", "làm từ sữa"], ["disturb", "/dɪˈstɜːb/", "v", "làm phiền"], ["dry", "/draɪ/", "v/adj", "phơi khô; khô ráo"], ["electrical appliance", "/ɪˈlektrɪkl əˈplaɪəns/", "n", "đồ điện gia dụng"], ["entertain", "/ˌentəˈteɪn/", "v", "giải trí"], ["envious", "/ˈenviəs/", "adj", "ghen tị"], ["facility", "/fəˈsɪləti/", "n", "cơ sở vật chất"], ["feed", "/fiːd/", "v", "cho ăn"], ["ferry", "/ˈferi/", "n", "chuyến phà"], ["field", "/fiːld/", "n", "cánh đồng"], ["fish", "/fɪʃ/", "v", "câu cá"], ["generous", "/ˈdʒenərəs/", "adj", "hào phóng"], ["grassland", "/ˈɡrɑːslænd/", "n", "đồng cỏ"], ["harvest", "/ˈhɑːvɪst/", "n/v", "thu hoạch"], ["harvest time", "/ˈhɑːvɪst taɪm/", "n", "mùa gặt"], ["herd", "/hɜːd/", "v/n", "chăn dắt; đàn"], ["hospitable", "/ˈhɒspɪtəbl/", "adj", "hiếu khách"], ["lighthouse", "/ˈlaɪthaʊs/", "n", "ngọn hải đăng"], ["load", "/ləʊd/", "v", "chất hàng"], ["milk", "/mɪlk/", "v/n", "vắt sữa; sữa"], ["nomad", "/ˈnəʊmæd/", "n", "người du mục"], ["nomadic", "/nəʊˈmædɪk/", "adj", "thuộc du mục"], ["orchard", "/ˈɔːtʃəd/", "n", "vườn cây ăn quả"], ["paddy field", "/ˈpædi fiːld/", "n", "ruộng lúa"], ["pasture", "/ˈpɑːstʃə/", "n", "đồng cỏ chăn thả"], ["peaceful", "/ˈpiːsfl/", "adj", "yên bình"], ["pick", "/pɪk/", "v", "hái quả"], ["picturesque", "/ˌpɪktʃəˈresk/", "adj", "đẹp như tranh"], ["plough", "/plaʊ/", "v/n", "cày ruộng; cái cày"], ["poultry", "/ˈpəʊltri/", "n", "gia cầm"], ["racing", "/ˈreɪsɪŋ/", "n", "cuộc đua"], ["rice", "/raɪs/", "n", "lúa, gạo"], ["rural", "/ˈrʊərəl/", "adj", "thuộc nông thôn"], ["scenery", "/ˈsiːnəri/", "n", "phong cảnh"], ["security", "/sɪˈkjʊərəti/", "n", "sự an ninh"], ["speciality", "/ˌspeʃiˈæləti/", "n", "đặc sản"], ["stretch", "/stretʃ/", "v", "trải dài"], ["supported", "/səˈpɔːtɪd/", "adj", "được hỗ trợ"], ["surround", "/səˈraʊnd/", "v", "bao quanh"], ["unloading", "/ʌnˈləʊdɪŋ/", "n", "việc dỡ hàng"], ["vast", "/vɑːst/", "adj", "rộng lớn, bao la"], ["village", "/ˈvɪlɪdʒ/", "n", "ngôi làng"], ["villager", "/ˈvɪlɪdʒə/", "n", "dân làng"], ["well-trained", "/ˌwel ˈtreɪnd/", "adj", "huấn luyện tốt"], ["bamboo", "/ˌbæmˈbuː/", "n", "cây tre"], ["banyan tree", "/ˈbænjən triː/", "n", "cây đa"], ["canal", "/kəˈnæl/", "n", "kênh đào"], ["cart", "/kɑːt/", "n", "xe bò, xe ngựa"], ["community", "/kəˈmjuːnəti/", "n", "cộng đồng"], ["coop", "/kuːp/", "n", "chuồng gà"], ["cottage", "/ˈkɒtɪdʒ/", "n", "nhà tranh"], ["courtyard", "/ˈkɔːtjɑːd/", "n", "sân trong"], ["duck", "/dʌk/", "n", "con vịt"], ["dyke", "/daɪk/", "n", "con đê"], ["earth", "/ɜːθ/", "n", "đất"], ["farmer", "/ˈfɑːmə/", "n", "nông dân"], ["farming", "/ˈfɑːmɪŋ/", "n", "nghề nông"], ["fertilizer", "/ˈfɜːtəlaɪzə/", "n", "phân bón"], ["firewood", "/ˈfaɪəwʊd/", "n", "củi đun"], ["fisherman", "/ˈfɪʃəmən/", "n", "ngư dân"], ["flock", "/flɒk/", "n", "đàn cừu/chim"], ["fresh air", "/freʃ eə/", "n", "không khí trong lành"], ["goat", "/ɡəʊt/", "n", "con dê"], ["grain", "/ɡreɪn/", "n", "ngũ cốc"], ["hay", "/heɪ/", "n", "cỏ khô"], ["hillside", "/ˈhɪlsaɪd/", "n", "sườn đồi"], ["homeland", "/ˈhəʊmlænd/", "n", "quê hương"], ["honey", "/ˈhʌni/", "n", "mật ong"], ["horizon", "/həˈraɪzn/", "n", "đường chân trời"], ["hospitality", "/ˌhɒspɪˈtæləti/", "n", "lòng hiếu khách"], ["hut", "/hʌt/", "n", "túp lều"], ["irrigate", "/ˈɪrɪɡeɪt/", "v", "tưới tiêu"], ["kite", "/kaɪt/", "n", "con diều"], ["fly a kite", "/flaɪ ə kaɪt/", "phr", "thả diều"], ["livestock", "/ˈlaɪvstɒk/", "n", "gia súc"], ["meadow", "/ˈmedəʊ/", "n", "đồng cỏ"], ["mill", "/mɪl/", "n", "cối xay"], ["mud", "/mʌd/", "n", "bùn"], ["nature", "/ˈneɪtʃə/", "n", "thiên nhiên"], ["neighbourhood", "/ˈneɪbəhʊd/", "n", "hàng xóm"], ["path", "/pɑːθ/", "n", "đường mòn"], ["peace", "/piːs/", "n", "sự bình yên"], ["pond", "/pɒnd/", "n", "cái ao"], ["quiet", "/ˈkwaɪət/", "adj", "yên tĩnh"], ["riverbank", "/ˈrɪvəbæŋk/", "n", "bờ sông"], ["scarecrow", "/ˈskeəkrəʊ/", "n", "bù nhìn rơm"], ["seed", "/siːd/", "n", "hạt giống"], ["shepherd", "/ˈʃepəd/", "n", "người chăn cừu"], ["soil", "/sɔɪl/", "n", "đất trồng"], ["straw", "/strɔː/", "n", "rơm rạ"], ["tranquil", "/ˈtræŋkwɪl/", "adj", "yên ả"]], "Unit 3: Teenagers": [["account", "/əˈkaʊnt/", "n", "tài khoản"], ["browse", "/braʊz/", "v", "đọc lướt, tìm mạng"], ["bully", "/ˈbʊli/", "v/n", "bắt nạt"], ["bullying", "/ˈbʊliɪŋ/", "n", "nạn bắt nạt"], ["cheat", "/tʃiːt/", "v", "gian lận"], ["chess club", "/tʃes klʌb/", "n", "CLB cờ vua"], ["coach", "/kəʊtʃ/", "n/v", "huấn luyện viên"], ["competition", "/ˌkɒmpəˈtɪʃn/", "n", "cuộc thi"], ["concentrate", "/ˈkɒnsntreɪt/", "v", "tập trung"], ["connect", "/kəˈnekt/", "v", "kết nối"], ["craft", "/krɑːft/", "n", "nghề thủ công"], ["cyberbullying", "/ˈsaɪbəbʊliɪŋ/", "n", "bắt nạt qua mạng"], ["discussion", "/dɪˈskʌʃn/", "n", "cuộc thảo luận"], ["expectation", "/ˌekspekˈteɪʃn/", "n", "sự kỳ vọng"], ["focused", "/ˈfəʊkəst/", "adj", "tập trung"], ["forum", "/ˈfɔːrəm/", "n", "diễn đàn"], ["log on", "/lɒɡ ɒn/", "phr", "đăng nhập"], ["mature", "/məˈtʃʊə/", "adj", "trưởng thành"], ["media", "/ˈmiːdiə/", "n", "truyền thông"], ["midterm", "/ˈmɪdtɜːm/", "adj/n", "giữa kỳ"], ["notification", "/ˌnəʊtɪfɪˈkeɪʃn/", "n", "sự thông báo"], ["peer", "/pɪə/", "n", "bạn đồng trang lứa"], ["peer pressure", "/pɪə ˈpreʃə/", "n", "áp lực đồng trang lứa"], ["post", "/pəʊst/", "v/n", "đăng tải; bài đăng"], ["practical", "/ˈpræktɪkl/", "adj", "thực tế"], ["pressure", "/ˈpreʃə/", "n", "áp lực"], ["schoolwork", "/ˈskuːlwɜːk/", "n", "bài vở trên lớp"], ["session", "/ˈseʃn/", "n", "buổi học"], ["share", "/ʃeə/", "v", "chia sẻ"], ["sensitive", "/ˈsensətɪv/", "adj", "nhạy cảm"], ["stressful", "/ˈstresfl/", "adj", "gây căng thẳng"], ["teenager", "/ˈtiːneɪdʒə/", "n", "thanh thiếu niên"], ["tournament", "/ˈtʊənəmənt/", "n", "giải đấu"], ["upload", "/ˌʌpˈləʊd/", "v", "tải lên"], ["user-friendly", "/ˌjuːzə ˈfrendli/", "adj", "thân thiện người dùng"], ["adolescence", "/ˌædəˈlesns/", "n", "tuổi vị thành niên"], ["anxiety", "/æŋˈzaɪəti/", "n", "sự lo âu"], ["anxious", "/ˈæŋkʃəs/", "adj", "lo lắng"], ["argument", "/ˈɑːɡjumənt/", "n", "cuộc tranh cãi"], ["assignment", "/əˈsaɪnmənt/", "n", "bài tập được giao"], ["attitude", "/ˈætɪtjuːd/", "n", "thái độ"], ["aware", "/əˈweə/", "adj", "nhận thức được"], ["behaviour", "/bɪˈheɪvjə/", "n", "hành vi"], ["calm", "/kɑːm/", "adj/v", "bình tĩnh"], ["challenge", "/ˈtʃælɪndʒ/", "n/v", "thử thách"], ["classmate", "/ˈklɑːsmeɪt/", "n", "bạn cùng lớp"], ["club", "/klʌb/", "n", "câu lạc bộ"], ["communicate", "/kəˈmjuːnɪkeɪt/", "v", "giao tiếp"], ["communication", "/kəˌmjuːnɪˈkeɪʃn/", "n", "sự giao tiếp"], ["confidence", "/ˈkɒnfɪdəns/", "n", "sự tự tin"], ["confident", "/ˈkɒnfɪdənt/", "adj", "tự tin"], ["conflict", "/ˈkɒnflɪkt/", "n", "xung đột"], ["cope with", "/kəʊp wɪð/", "phr", "đối phó với"], ["counsellor", "/ˈkaʊnsələ/", "n", "người tư vấn"], ["deadline", "/ˈdedlaɪn/", "n", "hạn chót"], ["decision", "/dɪˈsɪʒn/", "n", "quyết định"], ["depressed", "/dɪˈprest/", "adj", "chán nản"], ["disappoint", "/ˌdɪsəˈpɔɪnt/", "v", "làm thất vọng"], ["disappointed", "/ˌdɪsəˈpɔɪntɪd/", "adj", "thất vọng"], ["discipline", "/ˈdɪsəplɪn/", "n", "kỷ luật"], ["distract", "/dɪˈstrækt/", "v", "làm xao nhãng"], ["distraction", "/dɪˈstrækʃn/", "n", "sự xao nhãng"], ["emotion", "/ɪˈməʊʃn/", "n", "cảm xúc"], ["emotional", "/ɪˈməʊʃənl/", "adj", "thuộc cảm xúc"], ["encourage", "/ɪnˈkʌrɪdʒ/", "v", "khuyến khích"], ["exam", "/ɪɡˈzæm/", "n", "kỳ thi"], ["extracurricular", "/ˌekstrəkəˈrɪkjələ/", "adj", "ngoại khóa"], ["face-to-face", "/ˌfeɪs tə ˈfeɪs/", "adj/adv", "trực tiếp"], ["friendship", "/ˈfrendʃɪp/", "n", "tình bạn"], ["frustrated", "/frʌˈstreɪtɪd/", "adj", "nản lòng"], ["generation gap", "/ˌdʒenəˈreɪʃn ɡæp/", "n", "khoảng cách thế hệ"], ["grade", "/ɡreɪd/", "n", "điểm số"], ["guidance", "/ˈɡaɪdns/", "n", "sự hướng dẫn"], ["independent", "/ˌɪndɪˈpendənt/", "adj", "tự lập"], ["influence", "/ˈɪnfluəns/", "n/v", "ảnh hưởng"], ["insecure", "/ˌɪnsɪˈkjʊə/", "adj", "tự ti"], ["leadership", "/ˈliːdəʃɪp/", "n", "khả năng lãnh đạo"], ["lonely", "/ˈləʊnli/", "adj", "cô đơn"], ["manage", "/ˈmænɪdʒ/", "v", "quản lý"], ["mood", "/muːd/", "n", "tâm trạng"], ["overcome", "/ˌəʊvəˈkʌm/", "v", "vượt qua"], ["parental", "/pəˈrentl/", "adj", "thuộc cha mẹ"], ["participate", "/pɑːˈtɪsɪpeɪt/", "v", "tham gia"], ["password", "/ˈpɑːswɜːd/", "n", "mật khẩu"], ["privacy", "/ˈprɪvəsi/", "n", "sự riêng tư"], ["profile", "/ˈprəʊfaɪl/", "n", "hồ sơ cá nhân"], ["punish", "/ˈpʌnɪʃ/", "v", "trừng phạt"], ["relationship", "/rɪˈleɪʃnʃɪp/", "n", "mối quan hệ"], ["respect", "/rɪˈspekt/", "v/n", "tôn trọng"], ["responsibility", "/rɪˌspɒnsəˈbɪləti/", "n", "trách nhiệm"], ["responsible", "/rɪˈspɒnsəbl/", "adj", "có trách nhiệm"], ["self-esteem", "/ˌself ɪˈstiːm/", "n", "lòng tự trọng"], ["smartphone", "/ˈsmɑːtfəʊn/", "n", "điện thoại thông minh"], ["solution", "/səˈluːʃn/", "n", "giải pháp"], ["solve", "/sɒlv/", "v", "giải quyết"], ["supportive", "/səˈpɔːtɪv/", "adj", "hay ủng hộ"], ["teamwork", "/ˈtiːmwɜːk/", "n", "làm việc nhóm"], ["time management", "/taɪm ˈmænɪdʒmənt/", "n", "quản lý thời gian"], ["volunteer", "/ˌvɒlənˈtɪə/", "n/v", "tình nguyện"], ["youth", "/juːθ/", "n", "tuổi trẻ"]], "Unit 4: Ethnic Groups of Viet Nam": [["bamboo flute", "/ˌbæmˈbuː fluːt/", "n", "sáo trúc"], ["bark", "/bɑːk/", "n", "vỏ cây"], ["communal house", "/ˈkɒmjənl haʊs/", "n", "nhà rông"], ["costume", "/ˈkɒstjuːm/", "n", "trang phục"], ["crop", "/krɒp/", "n", "cây trồng, vụ mùa"], ["custom", "/ˈkʌstəm/", "n", "phong tục"], ["diverse", "/daɪˈvɜːs/", "adj", "đa dạng"], ["diversity", "/daɪˈvɜːsəti/", "n", "sự đa dạng"], ["dominant", "/ˈdɒmɪnənt/", "adj", "chiếm ưu thế"], ["ethnic", "/ˈeθnɪk/", "adj", "thuộc dân tộc"], ["ethnic group", "/ˈeθnɪk ɡruːp/", "n", "nhóm dân tộc"], ["ethnic minority", "/ˈeθnɪk maɪˈnɒrəti/", "n", "dân tộc thiểu số"], ["feature", "/ˈfiːtʃə/", "n", "nét đặc trưng"], ["five-colour sticky rice", "/faɪv ˈkʌlə ˈstɪki raɪs/", "n", "xôi ngũ sắc"], ["folk", "/fəʊk/", "adj/n", "dân gian"], ["folk dance", "/fəʊk dɑːns/", "n", "múa dân gian"], ["gather", "/ˈɡæðə/", "v", "tụ họp"], ["gong", "/ɡɒŋ/", "n", "cồng chiêng"], ["highland", "/ˈhaɪlənd/", "n", "cao nguyên"], ["instrument", "/ˈɪnstrəmənt/", "n", "nhạc cụ"], ["livestock", "/ˈlaɪvstɒk/", "n", "gia súc"], ["loom", "/luːm/", "n", "khung cửi dệt vải"], ["majority", "/məˈdʒɒrəti/", "n", "đa số"], ["minority", "/maɪˈnɒrəti/", "n", "thiểu số"], ["mountainous", "/ˈmaʊntənəs/", "adj", "nhiều núi"], ["musical instrument", "/ˈmjuːzɪkl ˈɪnstrəmənt/", "n", "nhạc cụ"], ["open-air market", "/ˌəʊpən ˈeə ˈmɑːkɪt/", "n", "chợ phiên ngoài trời"], ["ornament", "/ˈɔːnəmənt/", "n", "đồ trang trí"], ["overlook", "/ˌəʊvəˈlʊk/", "v", "nhìn ra"], ["post", "/pəʊst/", "n", "cột nhà"], ["raise", "/reɪz/", "v", "chăn nuôi"], ["shawl", "/ʃɔːl/", "n", "khăn choàng"], ["speciality", "/ˌspeʃiˈæləti/", "n", "đặc sản"], ["staircase", "/ˈsteəkeɪs/", "n", "cầu thang bộ"], ["statue", "/ˈstætʃuː/", "n", "bức tượng"], ["stilt house", "/stɪlt haʊs/", "n", "nhà sàn"], ["terraced field", "/ˈterəst fiːld/", "n", "ruộng bậc thang"], ["tradition", "/trəˈdɪʃn/", "n", "truyền thống"], ["traditional", "/trəˈdɪʃənl/", "adj", "thuộc truyền thống"], ["unique", "/juˈniːk/", "adj", "độc đáo"], ["waterwheel", "/ˈwɔːtəwiːl/", "n", "guồng nước"], ["weave", "/wiːv/", "v", "dệt vải"], ["wooden", "/ˈwʊdn/", "adj", "bằng gỗ"], ["ancestor", "/ˈænsestə/", "n", "tổ tiên"], ["architecture", "/ˈɑːkɪtektʃə/", "n", "kiến trúc"], ["artisan", "/ˌɑːtɪˈzæn/", "n", "nghệ nhân"], ["attire", "/əˈtaɪə/", "n", "y phục"], ["beadwork", "/ˈbiːdwɜːk/", "n", "đồ thêu hạt cườm"], ["brocade", "/brəˈkeɪd/", "n", "vải thổ cẩm"], ["carve", "/kɑːv/", "v", "chạm khắc"], ["ceremony", "/ˈserəməni/", "n", "nghi lễ"], ["chief", "/tʃiːf/", "n", "già làng, tù trưởng"], ["cloth", "/klɒθ/", "n", "vải"], ["clothing", "/ˈkləʊðɪŋ/", "n", "quần áo"], ["colourful", "/ˈkʌləfl/", "adj", "sặc sỡ"], ["community", "/kəˈmjuːnəti/", "n", "cộng đồng"], ["craftsmanship", "/ˈkrɑːftsmənʃɪp/", "n", "tay nghề thủ công"], ["culture", "/ˈkʌltʃə/", "n", "văn hóa"], ["cultural", "/ˈkʌltʃərəl/", "adj", "thuộc văn hóa"], ["decorate", "/ˈdekəreɪt/", "v", "trang trí"], ["decoration", "/ˌdekəˈreɪʃn/", "n", "sự trang trí"], ["design", "/dɪˈzaɪn/", "n/v", "hoa văn, thiết kế"], ["drum", "/drʌm/", "n", "cái trống"], ["dye", "/daɪ/", "v/n", "nhuộm; thuốc nhuộm"], ["embroidery", "/ɪmˈbrɔɪdəri/", "n", "nghề thêu"], ["exhibit", "/ɪɡˈzɪbɪt/", "v/n", "trưng bày"], ["festival", "/ˈfestɪvl/", "n", "lễ hội"], ["folklore", "/ˈfəʊklɔː/", "n", "văn hóa dân gian"], ["generation", "/ˌdʒenəˈreɪʃn/", "n", "thế hệ"], ["handicraft", "/ˈhændikrɑːft/", "n", "thủ công mỹ nghệ"], ["headscarf", "/ˈhedskɑːf/", "n", "khăn trùm đầu"], ["heritage", "/ˈherɪtɪdʒ/", "n", "di sản"], ["hill tribe", "/hɪl traɪb/", "n", "bộ tộc vùng cao"], ["hut", "/hʌt/", "n", "nhà chòi"], ["identity", "/aɪˈdentəti/", "n", "bản sắc"], ["indigo", "/ˈɪndɪɡəʊ/", "n/adj", "màu chàm"], ["jewellery", "/ˈdʒuːəlri/", "n", "trang sức"], ["legend", "/ˈledʒənd/", "n", "truyền thuyết"], ["material", "/məˈtɪəriəl/", "n", "chất liệu"], ["museum", "/mjuˈziːəm/", "n", "bảo tàng"], ["necklace", "/ˈnekləs/", "n", "vòng cổ"], ["origin", "/ˈɒrɪdʒɪn/", "n", "nguồn gốc"], ["pattern", "/ˈpætn/", "n", "họa tiết, hoa văn"], ["population", "/ˌpɒpjuˈleɪʃn/", "n", "dân số"], ["preserve", "/prɪˈzɜːv/", "v", "bảo tồn"], ["region", "/ˈriːdʒən/", "n", "vùng miền"], ["remote", "/rɪˈməʊt/", "adj", "xa xôi"], ["ritual", "/ˈrɪtʃuəl/", "n", "nghi thức"], ["roof", "/ruːf/", "n", "mái nhà"], ["silver", "/ˈsɪlvə/", "n", "bạc"], ["skirt", "/skɜːt/", "n", "chân váy"], ["slope", "/sləʊp/", "n", "sườn dốc"], ["soul", "/səʊl/", "n", "tâm hồn"], ["spirit", "/ˈspɪrɪt/", "n", "tinh thần"], ["sticky rice", "/ˈstɪki raɪs/", "n", "xôi, gạo nếp"], ["stone", "/stəʊn/", "n", "đá"], ["storytelling", "/ˈstɔːritelɪŋ/", "n", "kể chuyện"], ["symbol", "/ˈsɪmbl/", "n", "biểu tượng"], ["thatch", "/θætʃ/", "n", "tranh lợp nhà"], ["valley", "/ˈvæli/", "n", "thung lũng"]], "Unit 5: Our Customs and Traditions": [["acrobatics", "/ˌækrəˈbætɪks/", "n", "nhào lộn"], ["admire", "/ədˈmaɪə/", "v", "ngưỡng mộ"], ["ancestor", "/ˈænsestə/", "n", "tổ tiên"], ["bamboo pole", "/ˌbæmˈbuː pəʊl/", "n", "cây nêu"], ["bloom", "/bluːm/", "v", "nở hoa"], ["bonding", "/ˈbɒndɪŋ/", "n", "sự gắn kết"], ["ceremony", "/ˈserəməni/", "n", "nghi lễ"], ["chase away", "/tʃeɪs əˈweɪ/", "phr", "xua đuổi"], ["companion", "/kəmˈpænjən/", "n", "bạn đồng hành"], ["contestant", "/kənˈtestənt/", "n", "thí sinh"], ["custom", "/ˈkʌstəm/", "n", "phong tục"], ["decorative", "/ˈdekərətɪv/", "adj", "để trang trí"], ["family reunion", "/ˈfæməli ˌriːˈjuːniən/", "n", "sum họp gia đình"], ["festival goer", "/ˈfestɪvl ˈɡəʊə/", "n", "người đi trẩy hội"], ["food offering", "/fuːd ˈɒfərɪŋ/", "n", "đồ cúng"], ["kumquat", "/ˈkʌmkwɒt/", "n", "cây quất"], ["lantern", "/ˈlæntən/", "n", "đèn lồng"], ["lion dance", "/ˈlaɪən dɑːns/", "n", "múa lân"], ["longevity", "/lɒnˈdʒevəti/", "n", "sự trường thọ"], ["maintain", "/meɪnˈteɪn/", "v", "duy trì"], ["manner", "/ˈmænə/", "n", "phép lịch sự"], ["martial arts", "/ˌmɑːʃl ˈɑːts/", "n", "võ thuật"], ["monk", "/mʌŋk/", "n", "nhà sư"], ["offering", "/ˈɒfərɪŋ/", "n", "lễ vật cúng"], ["ornamental tree", "/ˌɔːnəˈmentl triː/", "n", "cây cảnh"], ["pray", "/preɪ/", "v", "cầu nguyện"], ["release", "/rɪˈliːs/", "v", "phóng sinh"], ["respect", "/rɪˈspekt/", "n/v", "tôn trọng"], ["table manners", "/ˈteɪbl ˈmænəz/", "n", "phép tắc ăn uống"], ["tradition", "/trəˈdɪʃn/", "n", "truyền thống"], ["valuables", "/ˈvæljuəblz/", "n", "đồ quý giá"], ["worship", "/ˈwɜːʃɪp/", "v/n", "thờ cúng"], ["young rice", "/jʌŋ raɪs/", "n", "cốm"], ["accept", "/əkˈsept/", "v", "chấp nhận"], ["altar", "/ˈɔːltə/", "n", "bàn thờ"], ["anniversary", "/ˌænɪˈvɜːsəri/", "n", "ngày kỷ niệm"], ["apricot blossom", "/ˈeɪprɪkɒt ˈblɒsəm/", "n", "hoa mai"], ["banquet", "/ˈbæŋkwɪt/", "n", "bữa tiệc lớn"], ["blessing", "/ˈblesɪŋ/", "n", "lời chúc phúc"], ["bow", "/baʊ/", "v", "cúi chào"], ["break with tradition", "/breɪk wɪð trəˈdɪʃn/", "phr", "phá vỡ truyền thống"], ["bride", "/braɪd/", "n", "cô dâu"], ["carp", "/kɑːp/", "n", "cá chép"], ["celebrate", "/ˈselɪbreɪt/", "v", "ăn mừng"], ["celebration", "/ˌselɪˈbreɪʃn/", "n", "lễ kỷ niệm"], ["chopsticks", "/ˈtʃɒpstɪks/", "n", "đôi đũa"], ["commemorate", "/kəˈmeməreɪt/", "v", "tưởng nhớ"], ["compliment", "/ˈkɒmplɪmənt/", "n/v", "lời khen"], ["congratulate", "/kənˈɡrætʃuleɪt/", "v", "chúc mừng"], ["course", "/kɔːs/", "n", "món ăn trong bữa"], ["crowded", "/ˈkraʊdɪd/", "adj", "đông đúc"], ["cutlery", "/ˈkʌtləri/", "n", "bộ dao nĩa"], ["demonstrate", "/ˈdemənstreɪt/", "v", "biểu diễn"], ["dragon dance", "/ˈdræɡən dɑːns/", "n", "múa rồng"], ["elderly", "/ˈeldəli/", "adj", "cao tuổi"], ["etiquette", "/ˈetɪket/", "n", "phép xã giao"], ["evil spirit", "/ˈiːvl ˈspɪrɪt/", "n", "tà ma"], ["feast", "/fiːst/", "n", "bữa cỗ"], ["firecrackers", "/ˈfaɪəkrækəz/", "n", "pháo nổ"], ["fireworks", "/ˈfaɪəwɜːks/", "n", "pháo hoa"], ["follow tradition", "/ˈfɒləʊ trəˈdɪʃn/", "phr", "theo truyền thống"], ["fortune", "/ˈfɔːtʃuːn/", "n", "vận may"], ["generational", "/ˌdʒenəˈreɪʃənl/", "adj", "qua nhiều thế hệ"], ["gift", "/ɡɪft/", "n", "món quà"], ["good luck", "/ɡʊd lʌk/", "n", "sự may mắn"], ["gratitude", "/ˈɡrætɪtjuːd/", "n", "lòng biết ơn"], ["greet", "/ɡriːt/", "v", "chào hỏi"], ["greeting", "/ˈɡriːtɪŋ/", "n", "lời chào"], ["groom", "/ɡruːm/", "n", "chú rể"], ["guest", "/ɡest/", "n", "khách mời"], ["host", "/həʊst/", "n", "chủ nhà"], ["incense", "/ˈɪnsens/", "n", "nhang, hương"], ["joyful", "/ˈdʒɔɪfl/", "adj", "vui vẻ"], ["Kitchen Gods", "/ˈkɪtʃɪn ɡɒdz/", "n", "Táo Quân"], ["lucky money", "/ˈlʌki ˈmʌni/", "n", "tiền lì xì"], ["lunar", "/ˈluːnə/", "adj", "âm lịch"], ["mid-autumn", "/ˌmɪd ˈɔːtəm/", "n", "trung thu"], ["mooncake", "/ˈmuːnkeɪk/", "n", "bánh trung thu"], ["new year's eve", "/ˌnjuː jɪəz ˈiːv/", "n", "đêm giao thừa"], ["obligation", "/ˌɒblɪˈɡeɪʃn/", "n", "nghĩa vụ"], ["occasion", "/əˈkeɪʒn/", "n", "dịp, cơ hội"], ["pagoda", "/pəˈɡəʊdə/", "n", "ngôi chùa"], ["parade", "/pəˈreɪd/", "n", "cuộc diễu hành"], ["pass down", "/pɑːs daʊn/", "phr", "truyền lại"], ["peach blossom", "/piːtʃ ˈblɒsəm/", "n", "hoa đào"], ["polite", "/pəˈlaɪt/", "adj", "lịch sự"], ["procession", "/prəˈseʃn/", "n", "đám rước"], ["proverb", "/ˈprɒvɜːb/", "n", "tục ngữ"], ["punctual", "/ˈpʌŋktʃuəl/", "adj", "đúng giờ"], ["reflect", "/rɪˈflekt/", "v", "phản ánh"], ["relative", "/ˈrelətɪv/", "n", "họ hàng"], ["reunite", "/ˌriːjuːˈnaɪt/", "v", "đoàn tụ"], ["ritual", "/ˈrɪtʃuəl/", "n", "nghi lễ"], ["sacred", "/ˈseɪkrɪd/", "adj", "thiêng liêng"], ["sense of belonging", "/sens əv bɪˈlɒŋɪŋ/", "phr", "cảm giác thuộc về"], ["shrine", "/ʃraɪn/", "n", "đền thờ, miếu"], ["square sticky rice cake", "/skweə ˈstɪki raɪs keɪk/", "n", "bánh chưng"], ["superstition", "/ˌsuːpəˈstɪʃn/", "n", "sự mê tín"], ["temple", "/ˈtempl/", "n", "đền, miếu"], ["wedding", "/ˈwedɪŋ/", "n", "đám cưới"]], "Unit 6: Lifestyles": [["alive", "/əˈlaɪv/", "adj", "còn sống"], ["common practice", "/ˈkɒmən ˈpræktɪs/", "n", "thông lệ phổ biến"], ["cuisine", "/kwɪˈziːn/", "n", "ẩm thực"], ["dogsled", "/ˈdɒɡsled/", "n", "xe trượt tuyết chó kéo"], ["experience", "/ɪkˈspɪəriəns/", "n/v", "trải nghiệm"], ["greet", "/ɡriːt/", "v", "chào hỏi"], ["greeting", "/ˈɡriːtɪŋ/", "n", "lời chào"], ["habit", "/ˈhæbɪt/", "n", "thói quen"], ["hurry", "/ˈhʌri/", "n/v", "sự vội vàng"], ["in the habit of", "/ɪn ðə ˈhæbɪt əv/", "phr", "có thói quen"], ["independent", "/ˌɪndɪˈpendənt/", "adj", "độc lập"], ["interact", "/ˌɪntərˈækt/", "v", "tương tác"], ["interaction", "/ˌɪntərˈækʃn/", "n", "sự tương tác"], ["lifestyle", "/ˈlaɪfstaɪl/", "n", "lối sống"], ["make crafts", "/meɪk krɑːfts/", "phr", "làm đồ thủ công"], ["musher", "/ˈmʌʃə/", "n", "người lái xe chó kéo"], ["native", "/ˈneɪtɪv/", "adj/n", "bản địa; người bản xứ"], ["nomadic", "/nəʊˈmædɪk/", "adj", "du mục"], ["offline", "/ˌɒfˈlaɪn/", "adj/adv", "ngoại tuyến"], ["online", "/ˌɒnˈlaɪn/", "adj/adv", "trực tuyến"], ["online learning", "/ˌɒnˈlaɪn ˈlɜːnɪŋ/", "n", "học trực tuyến"], ["revive", "/rɪˈvaɪv/", "v", "hồi sinh"], ["serve", "/sɜːv/", "v", "phục vụ"], ["simple", "/ˈsɪmpl/", "adj", "đơn giản"], ["staple", "/ˈsteɪpl/", "adj/n", "chủ yếu; lương thực chính"], ["street food", "/striːt fuːd/", "n", "thức ăn đường phố"], ["tribal", "/ˈtraɪbl/", "adj", "thuộc bộ lạc"], ["weave", "/wiːv/", "v", "dệt"], ["active", "/ˈæktɪv/", "adj", "năng động"], ["adapt", "/əˈdæpt/", "v", "thích nghi"], ["authentic", "/ɔːˈθentɪk/", "adj", "đích thực"], ["balanced diet", "/ˈbælənst ˈdaɪət/", "n", "chế độ ăn cân bằng"], ["behaviour", "/bɪˈheɪvjə/", "n", "hành vi"], ["beneficial", "/ˌbenɪˈfɪʃl/", "adj", "có lợi"], ["blended learning", "/ˌblendɪd ˈlɜːnɪŋ/", "n", "học tập kết hợp"], ["bow", "/baʊ/", "v", "cúi chào"], ["busy", "/ˈbɪzi/", "adj", "bận rộn"], ["cafeteria", "/ˌkæfəˈtɪəriə/", "n", "quán ăn tự phục vụ"], ["characteristic", "/ˌkærəktəˈrɪstɪk/", "n", "đặc điểm"], ["climate", "/ˈklaɪmət/", "n", "khí hậu"], ["comfortable", "/ˈkʌmftəbl/", "adj", "thoải mái"], ["commute", "/kəˈmjuːt/", "v", "đi lại hàng ngày"], ["convenient", "/kənˈviːniənt/", "adj", "tiện lợi"], ["culture shock", "/ˈkʌltʃə ʃɒk/", "n", "sốc văn hóa"], ["daily routine", "/ˈdeɪli ruːˈtiːn/", "n", "thói quen hàng ngày"], ["delicacy", "/ˈdelɪkəsi/", "n", "cao lương mỹ vị"], ["dessert", "/dɪˈzɜːt/", "n", "món tráng miệng"], ["diet", "/ˈdaɪət/", "n", "chế độ ăn"], ["digital", "/ˈdɪdʒɪtl/", "adj", "kỹ thuật số"], ["dish", "/dɪʃ/", "n", "món ăn"], ["diverse", "/daɪˈvɜːs/", "adj", "đa dạng"], ["eat out", "/iːt aʊt/", "phr", "ăn ngoài hàng"], ["eco-friendly", "/ˌiːkəʊ ˈfrendli/", "adj", "thân thiện môi trường"], ["environment", "/ɪnˈvaɪrənmənt/", "n", "môi trường"], ["fast food", "/fɑːst fuːd/", "n", "đồ ăn nhanh"], ["fast-paced", "/ˌfɑːst ˈpeɪst/", "adj", "nhịp độ nhanh"], ["flexible", "/ˈfleksəbl/", "adj", "linh hoạt"], ["furry", "/ˈfɜːri/", "adj", "có lông thú"], ["habitual", "/həˈbɪtʃuəl/", "adj", "thường lệ"], ["handshake", "/ˈhændʃeɪk/", "n", "cái bắt tay"], ["healthy", "/ˈhelθi/", "adj", "lành mạnh"], ["home-cooked", "/ˌhəʊm ˈkʊkt/", "adj", "nấu tại nhà"], ["hug", "/hʌɡ/", "v/n", "ôm"], ["igloo", "/ˈɪɡluː/", "n", "lều tuyết"], ["impact", "/ˈɪmpækt/", "n/v", "tác động"], ["ingredient", "/ɪnˈɡriːdiənt/", "n", "nguyên liệu"], ["kimono", "/kɪˈməʊnəʊ/", "n", "kimono Nhật Bản"], ["leisurely", "/ˈleʒəli/", "adj/adv", "thong thả"], ["local", "/ˈləʊkl/", "adj/n", "địa phương"], ["meal", "/miːl/", "n", "bữa ăn"], ["minimalist", "/ˈmɪnɪməlɪst/", "adj/n", "tối giản"], ["modern", "/ˈmɒdn/", "adj", "hiện đại"], ["multicultural", "/ˌmʌltiˈkʌltʃərəl/", "adj", "đa văn hóa"], ["norm", "/nɔːm/", "n", "chuẩn mực"], ["nutrition", "/njuˈtrɪʃn/", "n", "dinh dưỡng"], ["organic", "/ɔːˈɡænɪk/", "adj", "hữu cơ"], ["outdoor", "/ˈaʊtdɔː/", "adj", "ngoài trời"], ["pace of life", "/peɪs əv laɪf/", "n", "nhịp sống"], ["personal", "/ˈpɜːsənl/", "adj", "cá nhân"], ["practice", "/ˈpræktɪs/", "n/v", "tập quán, thực hành"], ["prefer", "/prɪˈfɜː/", "v", "thích hơn"], ["preserve", "/prɪˈzɜːv/", "v", "bảo tồn"], ["quality of life", "/ˈkwɒləti əv laɪf/", "n", "chất lượng cuộc sống"], ["recipe", "/ˈresəpi/", "n", "công thức nấu ăn"], ["reindeer", "/ˈreɪndɪə/", "n", "tuần lộc"], ["remote learning", "/rɪˈməʊt ˈlɜːnɪŋ/", "n", "học từ xa"], ["routine", "/ruːˈtiːn/", "n", "lịch trình thường nhật"], ["savour", "/ˈseɪvə/", "v", "thưởng thức"], ["sedentary", "/ˈsedntri/", "adj", "ít vận động"], ["shelter", "/ˈʃeltə/", "n", "nơi trú ẩn"], ["slow-paced", "/ˌsləʊ ˈpeɪst/", "adj", "nhịp độ chậm"], ["social", "/ˈsəʊʃl/", "adj", "thuộc xã hội"], ["spicy", "/ˈspaɪsi/", "adj", "cay"], ["sustainable", "/səˈsteɪnəbl/", "adj", "bền vững"], ["tasty", "/ˈteɪsti/", "adj", "ngon miệng"], ["technology", "/tekˈnɒlədʒi/", "n", "công nghệ"], ["transport", "/ˈtrænspɔːt/", "n", "giao thông"], ["trend", "/trend/", "n", "xu hướng"], ["typical", "/ˈtɪpɪkl/", "adj", "điển hình"], ["urban", "/ˈɜːbən/", "adj", "thuộc đô thị"]], "Unit 7: Environmental Protection": [["absorb", "/əbˈzɔːb/", "v", "hấp thụ"], ["atmosphere", "/ˈætməsfɪə/", "n", "bầu khí quyển"], ["campfire", "/ˈkæmpfaɪə/", "n", "lửa trại"], ["carbon dioxide", "/ˌkɑːbən daɪˈɒksaɪd/", "n", "khí CO2"], ["carbon footprint", "/ˌkɑːbən ˈfʊtprɪnt/", "n", "dấu chân các-bon"], ["clean up", "/kliːn ʌp/", "phr", "dọn dẹp"], ["conserve", "/kənˈsɜːv/", "v", "bảo tồn"], ["contaminate", "/kənˈtæmɪneɪt/", "v", "làm ô nhiễm"], ["coral", "/ˈkɒrəl/", "n", "san hô"], ["coral reef", "/ˈkɒrəl riːf/", "n", "rạn san hô"], ["cut down", "/kʌt daʊn/", "phr", "chặt hạ cây"], ["damage", "/ˈdæmɪdʒ/", "v/n", "gây hại; thiệt hại"], ["dugong", "/ˈdjuːɡɒŋ/", "n", "cá cúi, bò biển"], ["ecosystem", "/ˈiːkəʊsɪstəm/", "n", "hệ sinh thái"], ["endangered", "/ɪnˈdeɪndʒəd/", "adj", "có nguy cơ tuyệt chủng"], ["endangered species", "/ɪnˈdeɪndʒəd ˈspiːʃiːz/", "n", "loài nguy cấp"], ["environment", "/ɪnˈvaɪrənmənt/", "n", "môi trường"], ["environmental", "/ɪnˌvaɪrənˈmentl/", "adj", "thuộc môi trường"], ["extinction", "/ɪkˈstɪŋkʃn/", "n", "sự tuyệt chủng"], ["global warming", "/ˌɡləʊbl ˈwɔːmɪŋ/", "n", "nóng lên toàn cầu"], ["habitat", "/ˈhæbɪtæt/", "n", "môi trường sống"], ["harmful", "/ˈhɑːmfl/", "adj", "có hại"], ["litter", "/ˈlɪtə/", "v/n", "xả rác; rác thải"], ["marine", "/məˈriːn/", "adj", "thuộc về biển"], ["medicinal", "/məˈdɪsɪnl/", "adj", "dùng làm thuốc"], ["national park", "/ˌnæʃnəl ˈpɑːk/", "n", "vườn quốc gia"], ["oxygen", "/ˈɒksɪdʒən/", "n", "khí ô-xy"], ["participate", "/pɑːˈtɪsɪpeɪt/", "v", "tham gia"], ["pick up", "/pɪk ʌp/", "phr", "nhặt lên"], ["pollutant", "/pəˈluːtənt/", "n", "chất gây ô nhiễm"], ["pollute", "/pəˈluːt/", "v", "gây ô nhiễm"], ["pollution", "/pəˈluːʃn/", "n", "sự ô nhiễm"], ["product", "/ˈprɒdʌkt/", "n", "sản phẩm"], ["protect", "/prəˈtekt/", "v", "bảo vệ"], ["protection", "/prəˈtekʃn/", "n", "sự bảo vệ"], ["recycle", "/ˌriːˈsaɪkl/", "v", "tái chế"], ["reduce", "/rɪˈdjuːs/", "v", "cắt giảm"], ["release", "/rɪˈliːs/", "v", "thải ra"], ["resident", "/ˈrezɪdənt/", "n", "cư dân"], ["reuse", "/ˌriːˈjuːz/", "v", "tái sử dụng"], ["rubbish", "/ˈrʌbɪʃ/", "n", "rác thải"], ["single-use", "/ˌsɪŋɡl ˈjuːs/", "adj", "dùng một lần"], ["species", "/ˈspiːʃiːz/", "n", "loài sinh vật"], ["substance", "/ˈsʌbstəns/", "n", "chất"], ["toxic", "/ˈtɒksɪk/", "adj", "độc hại"], ["turn off", "/tɜːn ɒf/", "phr", "tắt thiết bị"], ["wildlife", "/ˈwaɪldlaɪf/", "n", "động vật hoang dã"], ["acid rain", "/ˌæsɪd ˈreɪn/", "n", "mưa axit"], ["alternative energy", "/ɔːlˈtɜːnətɪv ˈenədʒi/", "n", "năng lượng thay thế"], ["awareness", "/əˈweənəs/", "n", "nhận thức"], ["biodiversity", "/ˌbaɪəʊdaɪˈvɜːsəti/", "n", "đa dạng sinh học"], ["biodegradable", "/ˌbaɪəʊdɪˈɡreɪdəbl/", "adj", "phân hủy sinh học"], ["campaign", "/kæmˈpeɪn/", "n", "chiến dịch"], ["chemical", "/ˈkemɪkl/", "n/adj", "hóa chất"], ["climate change", "/ˈklaɪmət tʃeɪndʒ/", "n", "biến đổi khí hậu"], ["conservation", "/ˌkɒnsəˈveɪʃn/", "n", "sự bảo tồn"], ["consume", "/kənˈsjuːm/", "v", "tiêu thụ"], ["deforestation", "/ˌdiːˌfɒrɪˈsteɪʃn/", "n", "nạn phá rừng"], ["destroy", "/dɪˈstrɔɪ/", "v", "phá hủy"], ["destruction", "/dɪˈstrʌkʃn/", "n", "sự phá hủy"], ["disposable", "/dɪˈspəʊzəbl/", "adj", "dùng một lần"], ["dump", "/dʌmp/", "v", "xả thải"], ["earth", "/ɜːθ/", "n", "Trái Đất"], ["ecologist", "/iˈkɒlədʒɪst/", "n", "nhà sinh thái học"], ["ecology", "/iˈkɒlədʒi/", "n", "sinh thái học"], ["emission", "/ɪˈmɪʃn/", "n", "khí thải"], ["emit", "/ɪˈmɪt/", "v", "thải ra"], ["energy-saving", "/ˈenədʒi ˌseɪvɪŋ/", "adj", "tiết kiệm năng lượng"], ["exhaust fume", "/ɪɡˈzɔːst fjuːm/", "n", "khí thải xe cộ"], ["extinct", "/ɪkˈstɪŋkt/", "adj", "tuyệt chủng"], ["fertilizer", "/ˈfɜːtəlaɪzə/", "n", "phân bón"], ["forest", "/ˈfɒrɪst/", "n", "khu rừng"], ["fossil fuel", "/ˈfɒsl fjuːəl/", "n", "nhiên liệu hóa thạch"], ["garbage", "/ˈɡɑːbɪdʒ/", "n", "rác thải"], ["greenhouse effect", "/ˈɡriːnhaʊs ɪˌfekt/", "n", "hiệu ứng nhà kính"], ["greenhouse gas", "/ˈɡriːnhaʊs ɡæs/", "n", "khí nhà kính"], ["illegal hunting", "/ɪˈliːɡl ˈhʌntɪŋ/", "n", "săn bắn trái phép"], ["industrial waste", "/ɪnˈdʌstriəl weɪst/", "n", "chất thải công nghiệp"], ["landfill", "/ˈlændfɪl/", "n", "bãi chôn lấp rác"], ["natural resources", "/ˈnætʃrəl rɪˈsɔːsɪz/", "n", "tài nguyên thiên nhiên"], ["oil spill", "/ɔɪl spɪl/", "n", "tràn dầu"], ["organic", "/ɔːˈɡænɪk/", "adj", "hữu cơ"], ["ozone layer", "/ˈəʊzəʊn ˈleɪə/", "n", "tầng ô-zôn"], ["pesticide", "/ˈpestɪsaɪd/", "n", "thuốc trừ sâu"], ["planet", "/ˈplænɪt/", "n", "hành tinh"], ["plastic bag", "/ˈplæstɪk bæɡ/", "n", "túi ni-lông"], ["poaching", "/ˈpəʊtʃɪŋ/", "n", "săn trộm"], ["preserve", "/prɪˈzɜːv/", "v", "gìn giữ"], ["public transport", "/ˌpʌblɪk ˈtrænspɔːt/", "n", "giao thông công cộng"], ["radiation", "/ˌreɪdiˈeɪʃn/", "n", "bức xạ"], ["rainforest", "/ˈreɪnfɒrɪst/", "n", "rừng nhiệt đới"], ["renewable", "/rɪˈnjuːəbl/", "adj", "có thể tái tạo"], ["sewage", "/ˈsuːɪdʒ/", "n", "nước thải"], ["solar power", "/ˈsəʊlə ˈpaʊə/", "n", "năng lượng mặt trời"], ["sort rubbish", "/sɔːt ˈrʌbɪʃ/", "phr", "phân loại rác"], ["threat", "/θret/", "n", "mối đe dọa"], ["threaten", "/ˈθretn/", "v", "đe dọa"], ["unplug", "/ˌʌnˈplʌɡ/", "v", "rút phích cắm"], ["waste", "/weɪst/", "n/v", "rác thải; lãng phí"], ["wind power", "/wɪnd ˈpaʊə/", "n", "năng lượng gió"]], "Unit 8: Shopping": [["access", "/ˈækses/", "n/v", "sự tiếp cận; truy cập"], ["addicted", "/əˈdɪktɪd/", "adj", "nghiện, say mê"], ["advertisement", "/ədˈvɜːtɪsmənt/", "n", "quảng cáo"], ["bargain", "/ˈbɑːɡən/", "v/n", "mặc cả; món hời"], ["brand", "/brænd/", "n", "thương hiệu"], ["browse", "/braʊz/", "v", "đi xem hàng"], ["complaint", "/kəmˈpleɪnt/", "n", "khiếu nại"], ["convenience store", "/kənˈviːniəns stɔː/", "n", "cửa hàng tiện lợi"], ["cost", "/kɒst/", "n/v", "chi phí; có giá"], ["customer", "/ˈkʌstəmə/", "n", "khách hàng"], ["discount", "/ˈdɪskaʊnt/", "n/v", "giảm giá"], ["discount shop", "/ˈdɪskaʊnt ʃɒp/", "n", "cửa hàng giảm giá"], ["display", "/dɪˈspleɪ/", "v/n", "trưng bày"], ["dollar store", "/ˈdɒlə stɔː/", "n", "cửa hàng đồng giá"], ["expired", "/ɪkˈspaɪəd/", "adj", "hết hạn"], ["fair", "/feə/", "n", "hội chợ"], ["farmers' market", "/ˈfɑːməz ˈmɑːkɪt/", "n", "chợ nông sản"], ["fixed price", "/fɪkst praɪs/", "n", "giá cố định"], ["goods", "/ɡʊdz/", "n", "hàng hóa"], ["home-grown", "/ˌhəʊm ˈɡrəʊn/", "adj", "tự trồng tại nhà"], ["home-made", "/ˌhəʊm ˈmeɪd/", "adj", "tự làm tại nhà"], ["item", "/ˈaɪtəm/", "n", "mặt hàng"], ["on sale", "/ɒn seɪl/", "phr", "đang giảm giá"], ["online shop", "/ˌɒnˈlaɪn ʃɒp/", "n", "cửa hàng trực tuyến"], ["open-air market", "/ˌəʊpən ˈeə ˈmɑːkɪt/", "n", "chợ ngoài trời"], ["price tag", "/ˈpraɪs tæɡ/", "n", "nhãn giá"], ["range", "/reɪndʒ/", "n", "chủng loại"], ["return", "/rɪˈtɜːn/", "v", "trả lại hàng"], ["schedule", "/ˈʃedjuːl/", "n", "lịch trình"], ["shopaholic", "/ˌʃɒpəˈhɒlɪk/", "n", "người nghiện mua sắm"], ["shopping centre", "/ˈʃɒpɪŋ ˈsentə/", "n", "trung tâm mua sắm"], ["specialty shop", "/ˈspeʃəlti ʃɒp/", "n", "cửa hàng chuyên doanh"], ["supermarket", "/ˈsuːpəmɑːkɪt/", "n", "siêu thị"], ["wander", "/ˈwɒndə/", "v", "đi dạo quanh"], ["well-lit", "/ˌwel ˈlɪt/", "adj", "chiếu sáng tốt"], ["affordable", "/əˈfɔːdəbl/", "adj", "giá phải chăng"], ["aisle", "/aɪl/", "n", "lối đi gian hàng"], ["attract", "/əˈtrækt/", "v", "thu hút"], ["attractive", "/əˈtræktɪv/", "adj", "hấp dẫn"], ["bakery", "/ˈbeɪkəri/", "n", "tiệm bánh"], ["basket", "/ˈbɑːskɪt/", "n", "giỏ hàng"], ["bill", "/bɪl/", "n", "hóa đơn"], ["boutique", "/buːˈtiːk/", "n", "cửa hàng thời trang"], ["brand-new", "/ˌbrænd ˈnjuː/", "adj", "mới tinh"], ["buyer", "/ˈbaɪə/", "n", "người mua"], ["cash", "/kæʃ/", "n", "tiền mặt"], ["cashier", "/kæˈʃɪə/", "n", "thu ngân"], ["catalogue", "/ˈkætəlɒɡ/", "n", "danh mục sản phẩm"], ["change", "/tʃeɪndʒ/", "n", "tiền thừa"], ["checkout", "/ˈtʃekaʊt/", "n", "quầy thanh toán"], ["consumer", "/kənˈsjuːmə/", "n", "người tiêu dùng"], ["credit card", "/ˈkredɪt kɑːd/", "n", "thẻ tín dụng"], ["currency", "/ˈkʌrənsi/", "n", "tiền tệ"], ["deal", "/diːl/", "n", "ưu đãi"], ["deliver", "/dɪˈlɪvə/", "v", "giao hàng"], ["delivery", "/dɪˈlɪvəri/", "n", "việc giao hàng"], ["department store", "/dɪˈpɑːtmənt stɔː/", "n", "cửa hàng bách hóa"], ["e-commerce", "/ˌiː ˈkɒmɜːs/", "n", "thương mại điện tử"], ["exchange", "/ɪksˈtʃeɪndʒ/", "v/n", "đổi hàng"], ["expensive", "/ɪkˈspensɪv/", "adj", "đắt đỏ"], ["fashionable", "/ˈfæʃnəbl/", "adj", "hợp thời trang"], ["fitting room", "/ˈfɪtɪŋ ruːm/", "n", "phòng thử đồ"], ["free shipping", "/friː ˈʃɪpɪŋ/", "n", "miễn phí vận chuyển"], ["grocery store", "/ˈɡrəʊsəri stɔː/", "n", "cửa hàng tạp hóa"], ["guarantee", "/ˌɡærənˈtiː/", "n/v", "bảo hành"], ["in stock", "/ɪn stɒk/", "phr", "còn hàng"], ["label", "/ˈleɪbl/", "n", "nhãn mác"], ["luxury", "/ˈlʌkʃəri/", "n/adj", "xa xỉ"], ["mall", "/mɔːl/", "n", "khu thương mại"], ["market", "/ˈmɑːkɪt/", "n", "chợ"], ["merchant", "/ˈmɜːtʃənt/", "n", "thương nhân"], ["order", "/ˈɔːdə/", "v/n", "đặt hàng; đơn hàng"], ["out of stock", "/aʊt əv stɒk/", "phr", "hết hàng"], ["package", "/ˈpækɪdʒ/", "n", "bưu kiện"], ["pay", "/peɪ/", "v", "trả tiền"], ["payment", "/ˈpeɪmənt/", "n", "sự thanh toán"], ["pharmacy", "/ˈfɑːməsi/", "n", "hiệu thuốc"], ["price", "/praɪs/", "n", "giá cả"], ["product", "/ˈprɒdʌkt/", "n", "sản phẩm"], ["promotion", "/prəˈməʊʃn/", "n", "khuyến mãi"], ["purchase", "/ˈpɜːtʃəs/", "v/n", "mua sắm"], ["quality", "/ˈkwɒləti/", "n", "chất lượng"], ["quantity", "/ˈkwɒntəti/", "n", "số lượng"], ["queue", "/kjuː/", "n/v", "xếp hàng"], ["reasonable", "/ˈriːznəbl/", "adj", "hợp lý"], ["receipt", "/rɪˈsiːt/", "n", "biên lai"], ["refund", "/ˈriːfʌnd/", "n/v", "hoàn tiền"], ["retail", "/ˈriːteɪl/", "n", "bán lẻ"], ["review", "/rɪˈvjuː/", "n/v", "đánh giá"], ["second-hand", "/ˌsekənd ˈhænd/", "adj", "đồ cũ"], ["seller", "/ˈselə/", "n", "người bán"], ["shelf", "/ʃelf/", "n", "kệ hàng"], ["shopkeeper", "/ˈʃɒpkiːpə/", "n", "chủ cửa hàng"], ["souvenir", "/ˌsuːvəˈnɪə/", "n", "quà lưu niệm"], ["special offer", "/ˌspeʃl ˈɒfə/", "n", "ưu đãi đặc biệt"], ["stall", "/stɔːl/", "n", "quầy hàng"], ["trolley", "/ˈtrɒli/", "n", "xe đẩy hàng"], ["try on", "/traɪ ɒn/", "phr", "mặc thử"], ["voucher", "/ˈvaʊtʃə/", "n", "phiếu giảm giá"], ["window-shop", "/ˈwɪndəʊ ʃɒp/", "v", "ngắm hàng qua kính"]], "Unit 9: Natural Disasters": [["affect", "/əˈfekt/", "v", "ảnh hưởng"], ["authority", "/ɔːˈθɒrəti/", "n", "chính quyền"], ["damage", "/ˈdæmɪdʒ/", "n/v", "thiệt hại"], ["destroy", "/dɪˈstrɔɪ/", "v", "phá hủy"], ["disaster", "/dɪˈzɑːstə/", "n", "thảm họa, thiên tai"], ["earthquake", "/ˈɜːθkweɪk/", "n", "động đất"], ["emergency kit", "/ɪˈmɜːdʒənsi kɪt/", "n", "bộ dụng cụ khẩn cấp"], ["erupt", "/ɪˈrʌpt/", "v", "phun trào"], ["eruption", "/ɪˈrʌpʃn/", "n", "sự phun trào"], ["evacuate", "/ɪˈvækjueɪt/", "v", "sơ tán"], ["flood", "/flʌd/", "n/v", "lũ lụt"], ["funnel", "/ˈfʌnl/", "n", "cái phễu"], ["landslide", "/ˈlændslaɪd/", "n", "sạt lở đất"], ["liquid", "/ˈlɪkwɪd/", "n", "chất lỏng"], ["missing", "/ˈmɪsɪŋ/", "adj", "mất tích"], ["natural disaster", "/ˈnætʃrəl dɪˈzɑːstə/", "n", "thiên tai"], ["predict", "/prɪˈdɪkt/", "v", "dự báo"], ["property", "/ˈprɒpəti/", "n", "tài sản"], ["pull up", "/pʊl ʌp/", "phr", "nhổ bật gốc"], ["rescue", "/ˈreskjuː/", "v/n", "cứu hộ"], ["rescue worker", "/ˈreskjuː ˈwɜːkə/", "n", "nhân viên cứu hộ"], ["Richter scale", "/ˈrɪktə skeɪl/", "n", "thang độ Rích-te"], ["shake", "/ʃeɪk/", "v", "rung lắc"], ["storm", "/stɔːm/", "n", "cơn bão"], ["tornado", "/tɔːˈneɪdəʊ/", "n", "lốc xoáy"], ["tremble", "/ˈtrembl/", "v", "rung chuyển"], ["tsunami", "/tsuːˈnɑːmi/", "n", "sóng thần"], ["typhoon", "/taɪˈfuːn/", "n", "bão nhiệt đới"], ["victim", "/ˈvɪktɪm/", "n", "nạn nhân"], ["volcanic", "/vɒlˈkænɪk/", "adj", "thuộc núi lửa"], ["volcano", "/vɒlˈkeɪnəʊ/", "n", "núi lửa"], ["warn", "/wɔːn/", "v", "cảnh báo"], ["warning", "/ˈwɔːnɪŋ/", "n", "lời cảnh báo"], ["aftershock", "/ˈɑːftəʃɒk/", "n", "dư chấn"], ["aid", "/eɪd/", "n/v", "cứu trợ"], ["alarm", "/əˈlɑːm/", "n", "báo động"], ["ash", "/æʃ/", "n", "tro bụi"], ["avalanche", "/ˈævəlɑːnʃ/", "n", "tuyết lở"], ["blizzard", "/ˈblɪzəd/", "n", "bão tuyết"], ["buried", "/ˈberid/", "adj", "bị chôn vùi"], ["casualty", "/ˈkæʒuəlti/", "n", "thương vong"], ["catastrophe", "/kəˈtæstrəfi/", "n", "thảm họa lớn"], ["charity", "/ˈtʃærəti/", "n", "tổ chức từ thiện"], ["collapse", "/kəˈlæps/", "v", "sụp đổ"], ["crater", "/ˈkreɪtə/", "n", "miệng núi lửa"], ["crisis", "/ˈkraɪsɪs/", "n", "khủng hoảng"], ["cyclone", "/ˈsaɪkləʊn/", "n", "bão xoáy"], ["debris", "/ˈdebriː/", "n", "đống đổ nát"], ["devastate", "/ˈdevəsteɪt/", "v", "tàn phá"], ["devastating", "/ˈdevəsteɪtɪŋ/", "adj", "tàn khốc"], ["donate", "/dəʊˈneɪt/", "v", "quyên góp"], ["donation", "/dəʊˈneɪʃn/", "n", "sự quyên góp"], ["drought", "/draʊt/", "n", "hạn hán"], ["emergency", "/ɪˈmɜːdʒənsi/", "n", "tình huống khẩn cấp"], ["epicentre", "/ˈepɪsentə/", "n", "tâm chấn"], ["evacuation", "/ɪˌvækjuˈeɪʃn/", "n", "sự sơ tán"], ["famine", "/ˈfæmɪn/", "n", "nạn đói"], ["first aid", "/ˌfɜːst ˈeɪd/", "n", "sơ cứu"], ["flashlight", "/ˈflæʃlaɪt/", "n", "đèn pin"], ["forecast", "/ˈfɔːkɑːst/", "n/v", "dự báo thời tiết"], ["forest fire", "/ˈfɒrɪst ˈfaɪə/", "n", "cháy rừng"], ["gale", "/ɡeɪl/", "n", "gió mạnh"], ["hail", "/heɪl/", "n", "mưa đá"], ["heatwave", "/ˈhiːtweɪv/", "n", "đợt nắng nóng"], ["homeless", "/ˈhəʊmləs/", "adj", "vô gia cư"], ["hurricane", "/ˈhʌrɪkən/", "n", "siêu bão"], ["injure", "/ˈɪndʒə/", "v", "làm bị thương"], ["injured", "/ˈɪndʒəd/", "adj", "bị thương"], ["lava", "/ˈlɑːvə/", "n", "dung nham"], ["lightning", "/ˈlaɪtnɪŋ/", "n", "tia chớp"], ["magnitude", "/ˈmæɡnɪtjuːd/", "n", "độ lớn động đất"], ["medical supplies", "/ˈmedɪkl səˈplaɪz/", "n", "vật tư y tế"], ["mudslide", "/ˈmʌdslaɪd/", "n", "lở bùn"], ["power outage", "/ˈpaʊər ˈaʊtɪdʒ/", "n", "mất điện"], ["precaution", "/prɪˈkɔːʃn/", "n", "biện pháp phòng ngừa"], ["prepare", "/prɪˈpeə/", "v", "chuẩn bị"], ["put out", "/pʊt aʊt/", "phr", "dập tắt lửa"], ["rage", "/reɪdʒ/", "v", "hoành hành"], ["rebuild", "/ˌriːˈbɪld/", "v", "xây dựng lại"], ["recover", "/rɪˈkʌvə/", "v", "phục hồi"], ["relief", "/rɪˈliːf/", "n", "sự cứu trợ"], ["ruin", "/ˈruːɪn/", "v/n", "tàn phá; đống đổ nát"], ["sandbag", "/ˈsændbæɡ/", "n", "bao cát chống lũ"], ["severe", "/sɪˈvɪə/", "adj", "nghiêm trọng"], ["shelter", "/ˈʃeltə/", "n", "nơi trú ẩn"], ["sinkhole", "/ˈsɪŋkhəʊl/", "n", "hố tử thần"], ["strike", "/straɪk/", "v", "ập đến"], ["suffer", "/ˈsʌfə/", "v", "gánh chịu"], ["supply", "/səˈplaɪ/", "n/v", "nguồn cung cấp"], ["survive", "/səˈvaɪv/", "v", "sống sót"], ["survivor", "/səˈvaɪvə/", "n", "người sống sót"], ["thunder", "/ˈθʌndə/", "n", "tiếng sấm"], ["thunderstorm", "/ˈθʌndəstɔːm/", "n", "bão sấm sét"], ["trap", "/træp/", "v", "mắc kẹt"], ["unpredictable", "/ˌʌnprɪˈdɪktəbl/", "adj", "khó đoán trước"], ["uproot", "/ˌʌpˈruːt/", "v", "bật gốc"], ["volunteer", "/ˌvɒlənˈtɪə/", "n/v", "tình nguyện viên"], ["weather bureau", "/ˈweðə ˈbjʊərəʊ/", "n", "cơ quan khí tượng"], ["whirlwind", "/ˈwɜːlwɪnd/", "n", "gió lốc"], ["wildfire", "/ˈwaɪldfaɪə/", "n", "cháy rừng"]], "Unit 10: Communication in the Future": [["account", "/əˈkaʊnt/", "n", "tài khoản"], ["advanced", "/ədˈvɑːnst/", "adj", "tiên tiến"], ["carrier pigeon", "/ˈkæriə ˈpɪdʒɪn/", "n", "bồ câu đưa thư"], ["charge", "/tʃɑːdʒ/", "v", "sạc pin"], ["emoji", "/ɪˈməʊdʒi/", "n", "biểu tượng cảm xúc"], ["group call", "/ɡruːp kɔːl/", "n", "cuộc gọi nhóm"], ["holography", "/hɒˈlɒɡrəfi/", "n", "chiếu ảnh 3 chiều"], ["instant", "/ˈɪnstənt/", "adj", "tức thì"], ["Internet connection", "/ˈɪntənet kəˈnekʃn/", "n", "kết nối mạng"], ["language barrier", "/ˈlæŋɡwɪdʒ ˈbæriə/", "n", "rào cản ngôn ngữ"], ["live", "/laɪv/", "adj/adv", "trực tiếp"], ["network", "/ˈnetwɜːk/", "n", "mạng lưới"], ["private", "/ˈpraɪvət/", "adj", "riêng tư"], ["smartphone", "/ˈsmɑːtfəʊn/", "n", "điện thoại thông minh"], ["social network", "/ˈsəʊʃl ˈnetwɜːk/", "n", "mạng xã hội"], ["tablet", "/ˈtæblət/", "n", "máy tính bảng"], ["telepathy", "/təˈlepəθi/", "n", "thần giao cách cảm"], ["text", "/tekst/", "v/n", "nhắn tin; văn bản"], ["thought", "/θɔːt/", "n", "suy nghĩ"], ["translation machine", "/trænzˈleɪʃn məˈʃiːn/", "n", "máy dịch thuật"], ["transmit", "/trænzˈmɪt/", "v", "truyền tín hiệu"], ["video conference", "/ˈvɪdiəʊ ˈkɒnfərəns/", "n", "hội nghị truyền hình"], ["voice message", "/vɔɪs ˈmesɪdʒ/", "n", "tin nhắn thoại"], ["webcam", "/ˈwebkæm/", "n", "webcam"], ["zoom in", "/zuːm ɪn/", "phr", "phóng to"], ["abbreviation", "/əˌbriːviˈeɪʃn/", "n", "từ viết tắt"], ["acronym", "/ˈækrənɪm/", "n", "từ viết tắt chữ cái đầu"], ["application", "/ˌæplɪˈkeɪʃn/", "n", "ứng dụng"], ["artificial intelligence", "/ˌɑːtɪˈfɪʃl ɪnˈtelɪdʒəns/", "n", "trí tuệ nhân tạo (AI)"], ["attachment", "/əˈtætʃmənt/", "n", "tệp đính kèm"], ["audio", "/ˈɔːdiəʊ/", "n/adj", "âm thanh"], ["avatar", "/ˈævətɑː/", "n", "ảnh đại diện"], ["bandwidth", "/ˈbændwɪdθ/", "n", "băng thông"], ["battery", "/ˈbætri/", "n", "pin"], ["blog", "/blɒɡ/", "n", "nhật ký trực tuyến"], ["body language", "/ˈbɒdi ˈlæŋɡwɪdʒ/", "n", "ngôn ngữ cơ thể"], ["broadcast", "/ˈbrɔːdkɑːst/", "v/n", "phát sóng"], ["channel", "/ˈtʃænl/", "n", "kênh"], ["chat room", "/tʃæt ruːm/", "n", "phòng chat"], ["code", "/kəʊd/", "n/v", "mã hóa; mã"], ["communicate", "/kəˈmjuːnɪkeɪt/", "v", "giao tiếp"], ["connection", "/kəˈnekʃn/", "n", "sự kết nối"], ["contact", "/ˈkɒntækt/", "v/n", "liên lạc"], ["convey", "/kənˈveɪ/", "v", "truyền đạt"], ["cyber", "/ˈsaɪbə/", "adj", "không gian mạng"], ["device", "/dɪˈvaɪs/", "n", "thiết bị"], ["dial", "/ˈdaɪəl/", "v", "quay số"], ["digital", "/ˈdɪdʒɪtl/", "adj", "kỹ thuật số"], ["disconnect", "/ˌdɪskəˈnekt/", "v", "ngắt kết nối"], ["display", "/dɪˈspleɪ/", "n/v", "màn hình hiển thị"], ["effective", "/ɪˈfektɪv/", "adj", "hiệu quả"], ["email", "/ˈiːmeɪl/", "n/v", "thư điện tử"], ["emoticon", "/ɪˈməʊtɪkɒn/", "n", "ký tự biểu cảm"], ["express", "/ɪkˈspres/", "v", "bày tỏ"], ["eye contact", "/aɪ ˈkɒntækt/", "n", "giao tiếp ánh mắt"], ["facial expression", "/ˈfeɪʃl ɪkˈspreʃn/", "n", "biểu cảm khuôn mặt"], ["feedback", "/ˈfiːdbæk/", "n", "phản hồi"], ["gadget", "/ˈɡædʒɪt/", "n", "thiết bị công nghệ"], ["gesture", "/ˈdʒestʃə/", "n", "cử chỉ"], ["high-speed", "/ˌhaɪ ˈspiːd/", "adj", "tốc độ cao"], ["hologram", "/ˈhɒləɡræm/", "n", "ảnh ba chiều"], ["in person", "/ɪn ˈpɜːsn/", "phr", "gặp trực tiếp"], ["inform", "/ɪnˈfɔːm/", "v", "thông báo"], ["information", "/ˌɪnfəˈmeɪʃn/", "n", "thông tin"], ["interactive", "/ˌɪntərˈæktɪv/", "adj", "có tính tương tác"], ["interpret", "/ɪnˈtɜːprɪt/", "v", "phiên dịch"], ["landline phone", "/ˈlændlaɪn fəʊn/", "n", "điện thoại bàn"], ["letter", "/ˈletə/", "n", "bức thư"], ["link", "/lɪŋk/", "n/v", "đường dẫn; liên kết"], ["misunderstand", "/ˌmɪsʌndəˈstænd/", "v", "hiểu lầm"], ["misunderstanding", "/ˌmɪsʌndəˈstændɪŋ/", "n", "sự hiểu lầm"], ["mobile", "/ˈməʊbaɪl/", "adj/n", "di động"], ["netiquette", "/ˈnetɪket/", "n", "phép lịch sự trên mạng"], ["non-verbal", "/ˌnɒn ˈvɜːbl/", "adj", "phi ngôn ngữ"], ["online", "/ˌɒnˈlaɪn/", "adj/adv", "trực tuyến"], ["platform", "/ˈplætfɔːm/", "n", "nền tảng"], ["podcast", "/ˈpɒdkɑːst/", "n", "podcast"], ["real-time", "/ˈrɪəl taɪm/", "adj", "thời gian thực"], ["receiver", "/rɪˈsiːvə/", "n", "người nhận"], ["reply", "/rɪˈplaɪ/", "v/n", "trả lời"], ["satellite", "/ˈsætəlaɪt/", "n", "vệ tinh"], ["screen", "/skriːn/", "n", "màn hình"], ["sender", "/ˈsendə/", "n", "người gửi"], ["signal", "/ˈsɪɡnl/", "n", "tín hiệu"], ["sign language", "/saɪn ˈlæŋɡwɪdʒ/", "n", "ngôn ngữ ký hiệu"], ["smartwatch", "/ˈsmɑːtwɒtʃ/", "n", "đồng hồ thông minh"], ["snail mail", "/sneɪl meɪl/", "n", "thư bưu điện thường"], ["software", "/ˈsɒftweə/", "n", "phần mềm"], ["speech", "/spiːtʃ/", "n", "bài phát biểu"], ["technology", "/tekˈnɒlədʒi/", "n", "công nghệ"], ["telecommunication", "/ˌtelikəˌmjuːnɪˈkeɪʃn/", "n", "viễn thông"], ["telephone", "/ˈtelɪfəʊn/", "n", "điện thoại"], ["texting", "/ˈtekstɪŋ/", "n", "việc nhắn tin"], ["translate", "/trænzˈleɪt/", "v", "dịch"], ["verbal", "/ˈvɜːbl/", "adj", "bằng lời nói"], ["video call", "/ˈvɪdiəʊ kɔːl/", "n", "cuộc gọi video"], ["virtual", "/ˈvɜːtʃuəl/", "adj", "ảo trên mạng"], ["virtual reality", "/ˌvɜːtʃuəl riˈæləti/", "n", "thực tế ảo (VR)"], ["wireless", "/ˈwaɪələs/", "adj", "không dây"], ["zoom out", "/zuːm aʊt/", "phr", "thu nhỏ"]], "Unit 11: Science and Technology": [["application", "/ˌæplɪˈkeɪʃn/", "n", "ứng dụng"], ["attendance", "/əˈtendəns/", "n", "điểm danh"], ["biometrics", "/ˌbaɪəʊˈmetrɪks/", "n", "sinh trắc học"], ["breakout room", "/ˈbreɪkaʊt ruːm/", "n", "phòng học nhóm nhỏ"], ["cheating", "/ˈtʃiːtɪŋ/", "n", "gian lận"], ["complain", "/kəmˈpleɪn/", "v", "phàn nàn"], ["contact lens", "/ˈkɒntækt lenz/", "n", "kính áp tròng"], ["convenient", "/kənˈviːniənt/", "adj", "tiện lợi"], ["develop", "/dɪˈveləp/", "v", "phát triển"], ["digital", "/ˈdɪdʒɪtl/", "adj", "kỹ thuật số"], ["discover", "/dɪˈskʌvə/", "v", "khám phá"], ["discovery", "/dɪˈskʌvəri/", "n", "sự khám phá"], ["epidemic", "/ˌepɪˈdemɪk/", "n", "dịch bệnh"], ["experiment", "/ɪkˈsperɪmənt/", "n/v", "thí nghiệm"], ["eye-tracking", "/aɪ ˈtrækɪŋ/", "n", "theo dõi chuyển động mắt"], ["face recognition", "/feɪs ˌrekəɡˈnɪʃn/", "n", "nhận diện khuôn mặt"], ["feedback", "/ˈfiːdbæk/", "n", "phản hồi"], ["fingerprint", "/ˈfɪŋɡəprɪnt/", "n", "dấu vân tay"], ["fingerprint scanner", "/ˈfɪŋɡəprɪnt ˈskænə/", "n", "máy quét vân tay"], ["invent", "/ɪnˈvent/", "v", "phát minh"], ["invention", "/ɪnˈvenʃn/", "n", "sáng chế"], ["inventor", "/ɪnˈventə/", "n", "nhà phát minh"], ["mark", "/mɑːk/", "v/n", "chấm điểm; điểm số"], ["nanotechnology", "/ˌnænəʊtekˈnɒlədʒi/", "n", "công nghệ na-nô"], ["platform", "/ˈplætfɔːm/", "n", "nền tảng"], ["robot teacher", "/ˈrəʊbɒt ˈtiːtʃə/", "n", "giáo viên rô-bốt"], ["scan", "/skæn/", "v", "quét"], ["science", "/ˈsaɪəns/", "n", "khoa học"], ["scientific", "/ˌsaɪənˈtɪfɪk/", "adj", "thuộc khoa học"], ["scientist", "/ˈsaɪəntɪst/", "n", "nhà khoa học"], ["screen", "/skriːn/", "n", "màn hình"], ["solution", "/səˈluːʃn/", "n", "giải pháp"], ["technology", "/tekˈnɒlədʒi/", "n", "công nghệ"], ["truancy", "/ˈtruːənsi/", "n", "sự trốn học"], ["3D printing", "/ˌθriː diː ˈprɪntɪŋ/", "n", "in 3D"], ["accurate", "/ˈækjərət/", "adj", "chính xác"], ["achieve", "/əˈtʃiːv/", "v", "đạt được"], ["achievement", "/əˈtʃiːvmənt/", "n", "thành tựu"], ["advance", "/ədˈvɑːns/", "n/v", "sự tiến bộ"], ["analyse", "/ˈænəlaɪz/", "v", "phân tích"], ["astronaut", "/ˈæstrənɔːt/", "n", "phi hành gia"], ["automate", "/ˈɔːtəmeɪt/", "v", "tự động hóa"], ["automatic", "/ˌɔːtəˈmætɪk/", "adj", "tự động"], ["breakthrough", "/ˈbreɪkθruː/", "n", "bước đột phá"], ["calculate", "/ˈkælkjuleɪt/", "v", "tính toán"], ["chemistry", "/ˈkemɪstri/", "n", "hóa học"], ["clone", "/kləʊn/", "v/n", "nhân bản vô tính"], ["computer", "/kəmˈpjuːtə/", "n", "máy tính"], ["create", "/kriˈeɪt/", "v", "tạo ra"], ["creation", "/kriˈeɪʃn/", "n", "sự sáng tạo"], ["cure", "/kjʊə/", "v/n", "chữa khỏi; phương thuốc"], ["data", "/ˈdeɪtə/", "n", "dữ liệu"], ["database", "/ˈdeɪtəbeɪs/", "n", "cơ sở dữ liệu"], ["design", "/dɪˈzaɪn/", "v/n", "thiết kế"], ["device", "/dɪˈvaɪs/", "n", "thiết bị"], ["doctor", "/ˈdɒktə/", "n", "tiến sĩ, bác sĩ"], ["driverless car", "/ˈdraɪvələs kɑː/", "n", "xe tự lái"], ["efficient", "/ɪˈfɪʃnt/", "adj", "hiệu quả"], ["electricity", "/ɪˌlekˈtrɪsəti/", "n", "điện năng"], ["electronic", "/ɪˌlekˈtrɒnɪk/", "adj", "điện tử"], ["engineer", "/ˌendʒɪˈnɪə/", "n", "kỹ sư"], ["engineering", "/ˌendʒɪˈnɪərɪŋ/", "n", "ngành kỹ thuật"], ["enormous", "/ɪˈnɔːməs/", "adj", "khổng lồ"], ["equipment", "/ɪˈkwɪpmənt/", "n", "trang thiết bị"], ["evidence", "/ˈevɪdəns/", "n", "bằng chứng"], ["explore", "/ɪkˈsplɔː/", "v", "thám hiểm"], ["flying car", "/ˈflaɪɪŋ kɑː/", "n", "ô tô bay"], ["formula", "/ˈfɔːmjələ/", "n", "công thức"], ["future", "/ˈfjuːtʃə/", "n", "tương lai"], ["gene", "/dʒiːn/", "n", "gen di truyền"], ["hardware", "/ˈhɑːdweə/", "n", "phần cứng"], ["high-tech", "/ˌhaɪ ˈtek/", "adj", "công nghệ cao"], ["identify", "/aɪˈdentɪfaɪ/", "v", "nhận dạng"], ["innovation", "/ˌɪnəˈveɪʃn/", "n", "sự đổi mới"], ["innovative", "/ˈɪnəveɪtɪv/", "adj", "mang tính đổi mới"], ["intelligent", "/ɪnˈtelɪdʒənt/", "adj", "thông minh"], ["keyboard", "/ˈkiːbɔːd/", "n", "bàn phím"], ["laboratory", "/ləˈbɒrətri/", "n", "phòng thí nghiệm"], ["laptop", "/ˈlæptɒp/", "n", "máy tính xách tay"], ["light bulb", "/ˈlaɪt bʌlb/", "n", "bóng đèn"], ["machine", "/məˈʃiːn/", "n", "máy móc"], ["measure", "/ˈmeʒə/", "v", "đo lường"], ["medical", "/ˈmedɪkl/", "adj", "thuộc y tế"], ["microscope", "/ˈmaɪkrəskəʊp/", "n", "kính hiển vi"], ["modernize", "/ˈmɒdənaɪz/", "v", "hiện đại hóa"], ["patent", "/ˈpeɪtnt/", "n", "bằng sáng chế"], ["physics", "/ˈfɪzɪks/", "n", "vật lý học"], ["precise", "/prɪˈsaɪs/", "adj", "chính xác"], ["progress", "/ˈprəʊɡres/", "n", "sự tiến bộ"], ["research", "/rɪˈsɜːtʃ/", "n/v", "nghiên cứu"], ["researcher", "/rɪˈsɜːtʃə/", "n", "nhà nghiên cứu"], ["robot", "/ˈrəʊbɒt/", "n", "người máy"], ["robotics", "/rəʊˈbɒtɪks/", "n", "khoa học người máy"], ["security", "/sɪˈkjʊərəti/", "n", "an ninh, bảo mật"], ["smart home", "/smɑːt həʊm/", "n", "nhà thông minh"], ["software", "/ˈsɒftweə/", "n", "phần mềm"], ["spaceship", "/ˈspeɪsʃɪp/", "n", "tàu vũ trụ"], ["steam engine", "/stiːm ˈendʒɪn/", "n", "động cơ hơi nước"], ["technique", "/tekˈniːk/", "n", "kỹ thuật"], ["vaccine", "/ˈvæksiːn/", "n", "vắc-xin"]], "Unit 12: Life on Other Planets": [["alien", "/ˈeɪliən/", "n/adj", "người ngoài hành tinh"], ["commander", "/kəˈmɑːndə/", "n", "người chỉ huy"], ["crater", "/ˈkreɪtə/", "n", "hố trên hành tinh"], ["creature", "/ˈkriːtʃə/", "n", "sinh vật"], ["galaxy", "/ˈɡæləksi/", "n", "thiên hà"], ["gravity", "/ˈɡrævəti/", "n", "trọng lực"], ["habitable", "/ˈhæbɪtəbl/", "adj", "có thể sinh sống"], ["Jupiter", "/ˈdʒuːpɪtə/", "n", "Sao Mộc"], ["Mars", "/mɑːz/", "n", "Sao Hỏa"], ["Mercury", "/ˈmɜːkjəri/", "n", "Sao Thủy"], ["Neptune", "/ˈneptjuːn/", "n", "Sao Hải Vương"], ["oppose", "/əˈpəʊz/", "v", "phản đối"], ["outer space", "/ˌaʊtə ˈspeɪs/", "n", "vũ trụ ngoài Trái Đất"], ["planet", "/ˈplænɪt/", "n", "hành tinh"], ["possibility", "/ˌpɒsəˈbɪləti/", "n", "khả năng"], ["promising", "/ˈprɒmɪsɪŋ/", "adj", "đầy hứa hẹn"], ["rocket", "/ˈrɒkɪt/", "n", "tên lửa"], ["Saturn", "/ˈsætɜːn/", "n", "Sao Thổ"], ["solar system", "/ˈsəʊlə ˈsɪstəm/", "n", "hệ Mặt Trời"], ["space buggy", "/speɪs ˈbʌɡi/", "n", "xe tự hành vũ trụ"], ["telescope", "/ˈtelɪskəʊp/", "n", "kính thiên văn"], ["trace", "/treɪs/", "n/v", "dấu vết"], ["UFO", "/ˌjuː ef ˈəʊ/", "n", "vật thể bay không xác định"], ["Uranus", "/ˈjʊərənəs/", "n", "Sao Thiên Vương"], ["Venus", "/ˈviːnəs/", "n", "Sao Kim"], ["alien life", "/ˈeɪliən laɪf/", "n", "sự sống ngoài hành tinh"], ["asteroid", "/ˈæstərɔɪd/", "n", "tiểu hành tinh"], ["astronaut", "/ˈæstrənɔːt/", "n", "nhà du hành vũ trụ"], ["astronomer", "/əˈstrɒnəmə/", "n", "nhà thiên văn học"], ["astronomy", "/əˈstrɒnəmi/", "n", "thiên văn học"], ["atmosphere", "/ˈætməsfɪə/", "n", "khí quyển"], ["attack", "/əˈtæk/", "v/n", "tấn công"], ["black hole", "/blæk həʊl/", "n", "hố đen vũ trụ"], ["breathable", "/ˈbriːðəbl/", "adj", "hít thở được"], ["climate", "/ˈklaɪmət/", "n", "khí hậu"], ["comet", "/ˈkɒmɪt/", "n", "sao chổi"], ["constellation", "/ˌkɒnstəˈleɪʃn/", "n", "chòm sao"], ["cosmos", "/ˈkɒzmɒs/", "n", "vũ trụ"], ["crew", "/kruː/", "n", "phi hành đoàn"], ["desert", "/ˈdezət/", "n", "sa mạc"], ["discover", "/dɪˈskʌvə/", "v", "khám phá"], ["distant", "/ˈdɪstənt/", "adj", "xa xôi"], ["dwarf planet", "/dwɔːf ˈplænɪt/", "n", "hành tinh lùn"], ["Earth", "/ɜːθ/", "n", "Trái Đất"], ["eclipse", "/ɪˈklɪps/", "n", "nhật thực / nguyệt thực"], ["exist", "/ɪɡˈzɪst/", "v", "tồn tại"], ["existence", "/ɪɡˈzɪstəns/", "n", "sự tồn tại"], ["exoplanet", "/ˈeksəʊplænɪt/", "n", "ngoại hành tinh"], ["exploration", "/ˌekspləˈreɪʃn/", "n", "sự thám hiểm"], ["explore", "/ɪkˈsplɔː/", "v", "thám hiểm"], ["extraterrestrial", "/ˌekstrətəˈrestriəl/", "adj/n", "ngoài Trái Đất"], ["float", "/fləʊt/", "v", "trôi nổi, lơ lửng"], ["flying saucer", "/ˌflaɪɪŋ ˈsɔːsə/", "n", "đĩa bay"], ["freezing", "/ˈfriːzɪŋ/", "adj", "lạnh đóng băng"], ["fuel", "/ˈfjuːəl/", "n", "nhiên liệu"], ["humanoid", "/ˈhjuːmənɔɪd/", "adj/n", "giống hình người"], ["inhabitant", "/ɪnˈhæbɪtənt/", "n", "cư dân"], ["invade", "/ɪnˈveɪd/", "v", "xâm lược"], ["invasion", "/ɪnˈveɪʒn/", "n", "cuộc xâm lược"], ["journey", "/ˈdʒɜːni/", "n", "hành trình"], ["land", "/lænd/", "v", "hạ cánh"], ["launch", "/lɔːntʃ/", "v/n", "phóng tàu vũ trụ"], ["life form", "/laɪf fɔːm/", "n", "dạng sống"], ["light year", "/laɪt jɪə/", "n", "năm ánh sáng"], ["liquid water", "/ˈlɪkwɪd ˈwɔːtə/", "n", "nước dạng lỏng"], ["lunar", "/ˈluːnə/", "adj", "thuộc mặt trăng"], ["Martian", "/ˈmɑːʃn/", "n/adj", "người Sao Hỏa"], ["meteor", "/ˈmiːtiɔː/", "n", "sao băng"], ["Milky Way", "/ˌmɪlki ˈweɪ/", "n", "Dải Ngân Hà"], ["mission", "/ˈmɪʃn/", "n", "sứ mệnh"], ["moon", "/muːn/", "n", "mặt trăng"], ["mysterious", "/mɪˈstɪəriəs/", "adj", "bí ẩn"], ["NASA", "/ˈnæsə/", "n", "Cơ quan Vũ trụ Hoa Kỳ"], ["observe", "/əbˈzɜːv/", "v", "quan sát"], ["orbit", "/ˈɔːbɪt/", "n/v", "quỹ đạo; quay quanh"], ["oxygen", "/ˈɒksɪdʒən/", "n", "khí ô-xy"], ["probe", "/prəʊb/", "n", "tàu thăm dò"], ["radiation", "/ˌreɪdiˈeɪʃn/", "n", "bức xạ"], ["revolve", "/rɪˈvɒlv/", "v", "quay quanh"], ["ring", "/rɪŋ/", "n", "vành đai Sao Thổ"], ["rocky", "/ˈrɒki/", "adj", "nhiều đá"], ["rotate", "/rəʊˈteɪt/", "v", "tự quay quanh trục"], ["satellite", "/ˈsætəlaɪt/", "n", "vệ tinh"], ["search", "/sɜːtʃ/", "v/n", "tìm kiếm"], ["shooting star", "/ˈʃuːtɪŋ stɑː/", "n", "sao băng"], ["sign of life", "/saɪn əv laɪf/", "n", "dấu hiệu sự sống"], ["solar", "/ˈsəʊlə/", "adj", "thuộc Mặt Trời"], ["spacecraft", "/ˈspeɪskrɑːft/", "n", "tàu vũ trụ"], ["spacesuit", "/ˈspeɪssuːt/", "n", "đồ phi hành gia"], ["space station", "/speɪs ˈsteɪʃn/", "n", "trạm vũ trụ"], ["star", "/stɑː/", "n", "ngôi sao"], ["suitable", "/ˈsuːtəbl/", "adj", "phù hợp"], ["sun", "/sʌn/", "n", "Mặt Trời"], ["surface", "/ˈsɜːfɪs/", "n", "bề mặt"], ["survive", "/səˈvaɪv/", "v", "sống sót"], ["temperature", "/ˈtemprətʃə/", "n", "nhiệt độ"], ["universe", "/ˈjuːnɪvɜːs/", "n", "vũ trụ"], ["uninhabitable", "/ˌʌnɪnˈhæbɪtəbl/", "adj", "không thể ở được"], ["weightless", "/ˈweɪtləs/", "adj", "không trọng lượng"], ["zero gravity", "/ˌzɪərəʊ ˈɡrævəti/", "n", "không trọng lực"]]};
+const IRREGULAR_VERBS = [["abide", "abode / abided", "abode / abided", "lưu trú, tuân theo"], ["arise", "arose", "arisen", "phát sinh, nảy sinh"], ["awake", "awoke", "awoken", "đánh thức, thức dậy"], ["be", "was / were", "been", "thì, là, ở"], ["bear", "bore", "borne / born", "mang, chịu đựng, sinh ra"], ["beat", "beat", "beaten", "đánh, đập, đánh bại"], ["become", "became", "become", "trở nên, trở thành"], ["befall", "befell", "befallen", "xảy đến"], ["begin", "began", "begun", "bắt đầu"], ["behold", "beheld", "beheld", "ngắm nhìn"], ["bend", "bent", "bent", "bẻ cong, cúi xuống"], ["bet", "bet", "bet", "đánh cược, cá cược"], ["bind", "bound", "bound", "buộc, trói"], ["bite", "bit", "bitten", "cắn"], ["bleed", "bled", "bled", "chảy máu"], ["blow", "blew", "blown", "thổi"], ["break", "broke", "broken", "đập vỡ, làm gãy"], ["breed", "bred", "bred", "nuôi, dạy dỗ, sinh sản"], ["bring", "brought", "brought", "mang đến"], ["broadcast", "broadcast", "broadcast", "phát thanh, phát sóng"], ["build", "built", "built", "xây dựng"], ["burn", "burnt / burned", "burnt / burned", "đốt, cháy"], ["burst", "burst", "burst", "nổ tung, vỡ òa"], ["buy", "bought", "bought", "mua"], ["cast", "cast", "cast", "ném, tung"], ["catch", "caught", "caught", "bắt, chụp được"], ["choose", "chose", "chosen", "chọn, lựa"], ["cling", "clung", "clung", "bám víu, dính chặt"], ["come", "came", "come", "đến, đi đến"], ["cost", "cost", "cost", "có giá là, trị giá"], ["creep", "crept", "crept", "bò, trườn, lẻn"], ["cut", "cut", "cut", "cắt, chặt"], ["deal", "dealt", "dealt", "giao thiệp, giải quyết"], ["dig", "dug", "dug", "đào, xới"], ["do", "did", "done", "làm"], ["draw", "drew", "drawn", "vẽ, kéo"], ["dream", "dreamt / dreamed", "dreamt / dreamed", "mơ thấy"], ["drink", "drank", "drunk", "uống"], ["drive", "drove", "driven", "lái xe"], ["eat", "ate", "eaten", "ăn"], ["fall", "fell", "fallen", "ngã, rơi"], ["feed", "fed", "fed", "cho ăn, nuôi ăn"], ["feel", "felt", "felt", "cảm thấy"], ["fight", "fought", "fought", "chiến đấu"], ["find", "found", "found", "tìm thấy, thấy"], ["flee", "fled", "fled", "chạy trốn"], ["fling", "flung", "flung", "tung, quăng"], ["fly", "flew", "flown", "bay"], ["forbid", "forbade / forbad", "forbidden", "cấm đoán, cấm"], ["forecast", "forecast", "forecast", "dự báo"], ["foresee", "foresaw", "foreseen", "thấy trước, đoán trước"], ["forget", "forgot", "forgotten", "quên"], ["forgive", "forgave", "forgiven", "tha thứ"], ["freeze", "froze", "frozen", "làm đông lại, đóng băng"], ["get", "got", "got / gotten", "có được, nhận được"], ["give", "gave", "given", "cho, tặng"], ["go", "went", "gone", "đi"], ["grind", "ground", "ground", "nghiền, xay"], ["grow", "grew", "grown", "mọc, trồng, lớn lên"], ["hang", "hung", "hung", "móc lên, treo lên"], ["have", "had", "had", "có"], ["hear", "heard", "heard", "nghe"], ["hide", "hid", "hidden", "giấu, trốn, nấp"], ["hit", "hit", "hit", "đụng, đánh trúng"], ["hold", "held", "held", "cầm, nắm, tổ chức"], ["hurt", "hurt", "hurt", "làm đau, làm tổn thương"], ["keep", "kept", "kept", "giữ"], ["kneel", "knelt / kneeled", "knelt / kneeled", "quỳ gối"], ["know", "knew", "known", "biết, quen biết"], ["lay", "laid", "laid", "đặt, để, đẻ (trứng)"], ["lead", "led", "led", "dẫn dắt, lãnh đạo"], ["lean", "leant / leaned", "leant / leaned", "dựa, tựa"], ["leap", "leapt / leaped", "leapt / leaped", "nhảy qua"], ["learn", "learnt / learned", "learnt / learned", "học, được biết"], ["leave", "left", "left", "ra đi, để lại"], ["lend", "lent", "lent", "cho mượn, cho vay"], ["let", "let", "let", "cho phép, để cho"], ["lie", "lay", "lain", "nằm"], ["light", "lit / lighted", "lit / lighted", "thắp sáng"], ["lose", "lost", "lost", "làm mất, đánh mất, thua"], ["make", "made", "made", "chế tạo, sản xuất, làm"], ["mean", "meant", "meant", "có nghĩa là"], ["meet", "met", "met", "gặp mặt"], ["misunderstand", "misunderstood", "misunderstood", "hiểu lầm"], ["overcome", "overcame", "overcome", "khắc phục, vượt qua"], ["overtake", "overtook", "overtaken", "vượt qua"], ["pay", "paid", "paid", "trả (tiền)"], ["put", "put", "put", "đặt, để"], ["quit", "quit / quitted", "quit / quitted", "bỏ, từ bỏ"], ["read", "read (/red/)", "read (/red/)", "đọc"], ["rebuild", "rebuilt", "rebuilt", "xây dựng lại"], ["ride", "rode", "ridden", "cưỡi, đi xe (đạp, máy)"], ["ring", "rang", "rung", "rung chuông, gọi điện"], ["rise", "rose", "risen", "đứng dậy, mọc (mặt trời)"], ["run", "ran", "run", "chạy"], ["say", "said", "said", "nói"], ["see", "saw", "seen", "nhìn thấy"], ["seek", "sought", "sought", "tìm kiếm"], ["sell", "sold", "sold", "bán"], ["send", "sent", "sent", "gửi"], ["set", "set", "set", "đặt, thiết lập, lặn"], ["sew", "sewed", "sewn / sewed", "may, khâu"], ["shake", "shook", "shaken", "lay, lắc, rung"], ["shine", "shone", "shone", "chiếu sáng"], ["shoot", "shot", "shot", "bắn"], ["show", "showed", "shown / showed", "cho xem, trình diễn"], ["shrink", "shrank", "shrunk", "co rút lại"], ["shut", "shut", "shut", "đóng lại"], ["sing", "sang", "sung", "ca hát"], ["sink", "sank", "sunk", "chìm, lặn"], ["sit", "sat", "sat", "ngồi"], ["sleep", "slept", "slept", "ngủ"], ["slide", "slid", "slid", "trượt, lướt"], ["smell", "smelt / smelled", "smelt / smelled", "ngửi, có mùi"], ["sow", "sowed", "sown / sowed", "gieo hạt"], ["speak", "spoke", "spoken", "nói (tiếng Anh)"], ["speed", "sped / speeded", "sped / speeded", "chạy vụt, tăng tốc"], ["spell", "spelt / spelled", "spelt / spelled", "đánh vần"], ["spend", "spent", "spent", "tiêu xài, dành (thời gian)"], ["spill", "spilt / spilled", "spilt / spilled", "tràn, đổ ra"], ["spin", "spun", "spun", "quay sợi, xoay tròn"], ["spit", "spat", "spat", "khạc nhổ"], ["split", "split", "split", "chẻ, tách ra"], ["spoil", "spoilt / spoiled", "spoilt / spoiled", "làm hỏng, chiều hư"], ["spread", "spread", "spread", "lan truyền, trải ra"], ["spring", "sprang", "sprung", "nhảy, bật lên"], ["stand", "stood", "stood", "đứng"], ["steal", "stole", "stolen", "đánh cắp"], ["stick", "stuck", "stuck", "ghim vào, đính, dán"], ["sting", "stung", "stung", "châm, chích, đốt"], ["stink", "stank / stunk", "stunk", "bốc mùi hôi"], ["strike", "struck", "struck / stricken", "đánh đập, đình công, ập đến"], ["strive", "strove", "striven", "cố sức, phấn đấu"], ["swear", "swore", "sworn", "tuyên thệ, thề"], ["sweep", "swept", "swept", "quét"], ["swell", "swelled", "swollen / swelled", "phồng lên, sưng"], ["swim", "swam", "swum", "bơi lội"], ["swing", "swung", "swung", "đong đưa, đánh đu"], ["take", "took", "taken", "cầm, lấy, đưa đi"], ["teach", "taught", "taught", "dạy, giảng dạy"], ["tear", "tore", "torn", "xé, làm rách"], ["tell", "told", "told", "kể, bảo"], ["think", "thought", "thought", "suy nghĩ"], ["throw", "threw", "thrown", "ném, liệng"], ["thrust", "thrust", "thrust", "thọc, nhấn mạnh"], ["tread", "trod", "trodden / trod", "giẫm, đạp"], ["understand", "understood", "understood", "hiểu"], ["undertake", "undertook", "undertaken", "đảm nhận"], ["undo", "undid", "undone", "tháo ra, hủy bỏ"], ["upset", "upset", "upset", "đánh đổ, làm buồn phiền"], ["wake", "woke", "woken", "thức giấc, đánh thức"], ["wear", "wore", "worn", "mặc, đội, đeo"], ["weave", "wove", "woven", "dệt"], ["weep", "wept", "wept", "khóc"], ["win", "won", "won", "chiến thắng"], ["wind", "wound", "wound", "quấn, lên dây cót"], ["withdraw", "withdrew", "withdrawn", "rút lui, rút tiền"], ["withstand", "withstood", "withstood", "chịu đựng, chống cự"], ["write", "wrote", "written", "viết"]];
+
+const LEVEL_NAMES = [
+  "Beginner (Nền tảng Lớp 8)",
+  "Elementary (Sơ cấp & Thì cơ bản)",
+  "Pre-Intermediate (Trung cấp 1)",
+  "Intermediate (Trung cấp 2 · Tường thuật)",
+  "Upper-Intermediate (Nâng cao · 12 Thì)",
+  "Master Champion (Đỉnh cao Ngữ pháp)"
+];
+
+let currentLevel = Math.max(0, Number(localStorage.getItem("hieu_en_level") || 0));
+let roundQuestions = [];
+let userChoices = [];
+let qIndex = 0;
+let score = 0;
+let answered = false;
+let lastQuestionTexts = new Set();
+
+const $ = id => document.getElementById(id);
+
+function shuffle(arr){
+  const copy = [...arr];
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function updateLevelUI(){
+  const displayLvl = currentLevel + 1;
+  const label = LEVEL_NAMES[Math.min(currentLevel, LEVEL_NAMES.length - 1)];
+  $("cornerLevelText").textContent = `ĐỘ KHÓ: LEVEL ${displayLvl} · ${label.split(" ")[0]}`;
+  $("heroLevelSub").textContent = `Cấp độ hiện tại: Level ${displayLvl} — ${label}`;
+}
+
+function startRound(){
+  const poolIndex = Math.min(currentLevel, QUIZ_BANK.length - 1);
+  const pool = QUIZ_BANK[poolIndex];
+  let fresh = pool.filter(q => !lastQuestionTexts.has(q[0]));
+  if(fresh.length < 10) fresh = [...pool];
+  roundQuestions = shuffle(fresh).slice(0, 10);
+  lastQuestionTexts = new Set(roundQuestions.map(q => q[0]));
+
+  userChoices = [];
+  qIndex = 0;
+  score = 0;
+  answered = false;
+
+  $("quizScreen").style.display = "block";
+  $("summaryScreen").classList.remove("show");
+  $("qScoreText").textContent = "0 / 10";
+  updateLevelUI();
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = roundQuestions[qIndex];
+  answered = false;
+  $("qProgressText").textContent = `${qIndex + 1} / 10`;
+  $("qTopicText").textContent = q[4].split("·")[0].trim();
+  $("qTag").textContent = q[4].toUpperCase();
+  $("qTitle").textContent = `Câu ${qIndex + 1}: ${q[0]}`;
+  $("qProgressFill").style.width = `${qIndex * 10}%`;
+  $("qExplain").className = "explain-panel";
+  $("qExplain").innerHTML = "";
+  $("btnNextQuestion").disabled = true;
+  $("btnNextQuestion").textContent = qIndex === 9 ? "Nộp bài & Xem giải thích tổng hợp →" : "Câu tiếp theo →";
+
+  const optContainer = $("qOptions");
+  optContainer.innerHTML = "";
+  q[1].forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn";
+    btn.innerHTML = `<span class="opt-key">${String.fromCharCode(65 + idx)}</span><span>${optText}</span>`;
+    btn.onclick = () => selectAnswer(idx);
+    optContainer.appendChild(btn);
+  });
+}
+
+function selectAnswer(chosenIdx){
+  if(answered) return;
+  answered = true;
+  const q = roundQuestions[qIndex];
+  const isCorrect = chosenIdx === q[2];
+  if(isCorrect) score++;
+
+  userChoices.push({
+    question: q[0],
+    options: q[1],
+    correctIdx: q[2],
+    chosenIdx,
+    isCorrect,
+    explanation: q[3],
+    topic: q[4]
+  });
+
+  const buttons = [...$("qOptions").children];
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if(idx === q[2]) btn.classList.add("correct");
+    else if(idx === chosenIdx) btn.classList.add("wrong");
+  });
+
+  $("qScoreText").textContent = `${score} / 10`;
+  const exp = $("qExplain");
+  exp.className = `explain-panel show ${isCorrect ? "good" : "bad"}`;
+  exp.innerHTML = `<strong>${isCorrect ? "✓ Chính xác!" : "✗ Chưa chính xác!"}</strong> Đáp án đúng là <strong>${String.fromCharCode(65 + q[2])}. ${q[1][q[2]]}</strong>.<br>💡 <em>Giải thích:</em> ${q[3]}`;
+  $("btnNextQuestion").disabled = false;
+}
+
+function finishRound(){
+  $("quizScreen").style.display = "none";
+  $("summaryScreen").classList.add("show");
+  $("finalScoreText").textContent = `${score} / 10`;
+
+  if(score === 10){
+    currentLevel += 1;
+    localStorage.setItem("hieu_en_level", currentLevel);
+    $("finalHeading").textContent = `Chúc mừng Đỗ Ngọc Nhân Hiếu! Bạn đã tăng lên Level ${currentLevel + 1}! 🎉`;
+    $("finalNote").textContent = `Bạn đạt điểm tuyệt đối 10/10! Độ khó đã được tự động tăng thêm +1 lên Level ${currentLevel + 1}. Hãy tiếp tục chinh phục thử thách mới!`;
+    $("btnContinue").textContent = `Bắt đầu Level ${currentLevel + 1} ngay →`;
+  } else {
+    $("finalHeading").textContent = `Chưa đạt 10/10 — Làm lại với bộ câu hỏi mới nhé!`;
+    $("finalNote").textContent = `Bạn đạt ${score}/10 điểm. Quy tắc yêu cầu đạt 10/10 để tăng độ khó. Khi bấm làm lại, hệ thống sẽ cấp một bộ 10 câu hỏi mới khác hoàn toàn ở Level ${currentLevel + 1}.`;
+    $("btnContinue").textContent = `↻ Làm lại Level ${currentLevel + 1} (Bộ câu hỏi mới)`;
+  }
+
+  updateLevelUI();
+
+  const rev = $("reviewStack");
+  rev.innerHTML = `<h3 style="margin-top:8px">📋 Chi tiết kết quả & Giải thích từng câu</h3>`;
+  userChoices.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = `rev-card ${item.isCorrect ? "ok" : "no"}`;
+    div.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:var(--primary)">Câu ${idx + 1} · ${item.topic}</div>
+      <div style="font-weight:700;margin:4px 0">${item.question}</div>
+      <div style="font-size:13.5px">
+        Bạn chọn: <strong style="color:${item.isCorrect ? "var(--emerald)" : "var(--rose)"}">${String.fromCharCode(65 + item.chosenIdx)}. ${item.options[item.chosenIdx]}</strong>
+        ${!item.isCorrect ? ` | Đáp án đúng: <strong style="color:var(--emerald)">${String.fromCharCode(65 + item.correctIdx)}. ${item.options[item.correctIdx]}</strong>` : ""}
+      </div>
+      <div style="font-size:13.5px;color:#334155;margin-top:4px">💡 <strong>Giải thích:</strong> ${item.explanation}</div>
+    `;
+    rev.appendChild(div);
+  });
+}
+
+$("btnNextQuestion").onclick = () => {
+  if(!answered) return;
+  if(qIndex === 9) finishRound();
+  else { qIndex++; renderQuestion(); }
+};
+$("btnShuffleSet").onclick = startRound;
+$("btnContinue").onclick = startRound;
+$("btnResetLevel").onclick = () => {
+  if(confirm("Đặt lại độ khó về Level 1?")){
+    currentLevel = 0;
+    localStorage.setItem("hieu_en_level", 0);
+    startRound();
+  }
+};
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    btn.classList.add("active");
+    $(btn.dataset.tab).classList.add("active");
+  };
+});
+
+function renderTensesTables(){
+  $("tenseFormulaBody").innerHTML = TENSES_DATA.map(t => `
+    <tr>
+      <td><strong>${t.name.replace("\n","<br>")}</strong></td>
+      <td>${t.formula.split("\n").map(f => `<div class="formula-tag">${f}</div>`).join("<br>")}</td>
+      <td>${t.use}</td>
+      <td><em>${t.ex.replace("\n","<br>")}</em></td>
+    </tr>
+  `).join("");
+
+  $("tenseSignalBody").innerHTML = TENSES_DATA.map(t => `
+    <tr>
+      <td><strong>${t.name.replace("\n","<br>")}</strong></td>
+      <td><span style="color:#312e81;font-weight:600">${t.signals}</span></td>
+      <td>${t.context}</td>
+      <td>💡 ${t.tip}</td>
+    </tr>
+  `).join("");
+}
+
+function renderGrammar8(){
+  $("grammar8Grid").innerHTML = GRAMMAR_8.map(g => `
+    <div class="g-item">
+      <h3>${g.title}</h3>
+      <div style="margin-bottom:8px">${g.formula.split("\n").map(f => `<div class="formula-tag">${f}</div>`).join("<br>")}</div>
+      <p>${g.desc}</p>
+    </div>
+  `).join("");
+}
+
+function speakWord(text){
+  if(!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "en-US";
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
+
+function initVocab(){
+  const sel = $("unitSelect");
+  Object.keys(UNITS_VOCAB).forEach(u => {
+    const opt = document.createElement("option");
+    opt.value = u;
+    opt.textContent = `${u} (100 từ)`;
+    sel.appendChild(opt);
+  });
+  sel.onchange = renderVocabTable;
+  $("vocabSearch").oninput = renderVocabTable;
+  renderVocabTable();
+}
+
+function renderVocabTable(){
+  const unitName = $("unitSelect").value;
+  const kw = $("vocabSearch").value.trim().toLowerCase();
+  const list = UNITS_VOCAB[unitName] || [];
+  const filtered = kw
+    ? list.filter(item => item[0].toLowerCase().includes(kw) || item[3].toLowerCase().includes(kw))
+    : list;
+
+  $("vocabBody").innerHTML = filtered.map((w, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${w[0]}</strong></td>
+      <td style="font-family:'JetBrains Mono',monospace;color:#4338ca">${w[1]}</td>
+      <td><span class="formula-tag">${w[2]}</span></td>
+      <td>${w[3]}</td>
+      <td><button type="button" class="audio-btn" onclick="speakWord('${w[0].replace(/'/g,"\\'")}')">🔊 Nghe</button></td>
+    </tr>
+  `).join("");
+}
+
+function renderIrregularTable(){
+  const kw = $("irregSearch").value.trim().toLowerCase();
+  const filtered = kw
+    ? IRREGULAR_VERBS.filter(v => v.some(col => col.toLowerCase().includes(kw)))
+    : IRREGULAR_VERBS;
+
+  $("irregBody").innerHTML = filtered.map((v, idx) => `
+    <tr>
+      <td>${idx + 1}</td>
+      <td><strong>${v[0]}</strong></td>
+      <td style="color:#0284c7;font-weight:700">${v[1]}</td>
+      <td style="color:#4338ca;font-weight:700">${v[2]}</td>
+      <td>${v[3]}</td>
+      <td><button type="button" class="audio-btn" onclick="speakWord('${v[0]}')">🔊 Nghe</button></td>
+    </tr>
+  `).join("");
+}
+
+$("irregSearch").oninput = renderIrregularTable;
+
+renderTensesTables();
+renderGrammar8();
+initVocab();
+renderIrregularTable();
+startRound();
+</script>
+</body>
+</html>
